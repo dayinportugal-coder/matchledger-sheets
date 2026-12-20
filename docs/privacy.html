@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — MatchLedger for Google Sheets</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">M</span>
+        <span>MatchLedger</span>
+      </a>
+      <nav>
+        <a href="index.html">Overview</a>
+        <a href="docs.html">Documentation</a>
+        <a href="privacy.html" class="active">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+
+    <h1>Privacy Policy</h1>
+    <p><strong>Effective Date:</strong> December 20, 2026 · <strong>Publisher:</strong> Pedro Carvalho Apps · <strong>Contact:</strong> <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a></p>
+
+    <div class="callout">
+      <strong>Plain-English Summary:</strong> MatchLedger runs 100% inside your Google Spreadsheet. We never transmit, store, inspect, or sell your spreadsheet contents, bank transactions, or invoices.
+    </div>
+
+    <h2>1. Google OAuth Scopes Used</h2>
+    <p>MatchLedger requests only the minimum scopes required to operate as a Google Sheets Editor Add-on:</p>
+    <ul>
+      <li><code>https://www.googleapis.com/auth/spreadsheets.currentonly</code> — Allows MatchLedger to read and write sheets <strong>only in the active spreadsheet where you invoke the add-on</strong>. MatchLedger cannot see or access any other files in your Google Drive.</li>
+      <li><code>https://www.googleapis.com/auth/script.container.ui</code> — Allows MatchLedger to display the native Google Sheets sidebar and menu items.</li>
+      <li><code>https://www.googleapis.com/auth/script.external_request</code> — Used <strong>exclusively</strong> when you enter a Gumroad license key in the License tab to verify Pro license validity against <code>https://api.gumroad.com/v2/licenses/verify</code>.</li>
+    </ul>
+
+    <h2>2. Data Processing &amp; Storage</h2>
+    <ul>
+      <li><strong>Spreadsheet Data:</strong> All reconciliation logic executes within Google Apps Script on Google's infrastructure. Zero rows, amounts, dates, or vendor names are ever sent to external servers.</li>
+      <li><strong>Vendor Alias Rules:</strong> Stored directly inside your spreadsheet in a hidden tab named <code>_MatchLedger_Rules</code>.</li>
+      <li><strong>License Status:</strong> If you activate a Pro license, your license key and cached verification status (24-hour TTL) are stored in your private Google Apps Script <code>UserProperties</code>. Only the license key and product ID are sent to Gumroad's verification API.</li>
+    </ul>
+
+    <h2>3. Google API Services User Data Policy</h2>
+    <p>MatchLedger's use and transfer to any other app of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements. We do not use Google Workspace data to train AI or machine learning models.</p>
+
+    <h2>4. Data Deletion &amp; Contact</h2>
+    <p>You can remove MatchLedger at any time via Google Workspace Marketplace or Google Account permissions. To remove a stored license key, click <strong>Deactivate on this account</strong> in the License tab. For any privacy questions, email <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a>.</p>
+
+  </main>
+  <footer>
+    <div class="footer-wrap">
+      <div>© 2026 Pedro Carvalho Apps · Support: <a href="mailto:dayinportugal@gmail.com" style="margin-left:0;">dayinportugal@gmail.com</a></div>
+      <div>
+        <a href="docs.html">Docs</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="support.html">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

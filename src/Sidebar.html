@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <base target="_top">
+  <title>MatchLedger</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --surface: #ffffff;
+      --surface-variant: #f8f9fa;
+      --surface-hover: #f1f3f4;
+      --border: #dadce0;
+      --border-focus: #1a73e8;
+      --text-primary: #202124;
+      --text-secondary: #5f6368;
+      --primary: #1a73e8;
+      --primary-hover: #1765cc;
+      --primary-soft: #e8f0fe;
+      --success-bg: #e6f4ea;
+      --success-text: #137333;
+      --warning-bg: #fef7e0;
+      --warning-text: #b06000;
+      --error-bg: #fce8e6;
+      --error-text: #c5221f;
+      --radius: 8px;
+      --radius-sm: 4px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--text-primary);
+      background: var(--surface);
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    /* Top Material 3 tab bar */
+    .tab-bar {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 10px 4px;
+      font-family: "Google Sans", "Roboto", sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      position: relative;
+      transition: color 0.15s, background 0.15s;
+    }
+
+    .tab-btn:hover {
+      background: var(--surface-variant);
+      color: var(--text-primary);
+    }
+
+    .tab-btn.active {
+      color: var(--primary);
+    }
+
+    .tab-btn.active::after {
+      content: "";
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 0;
+      height: 2px;
+      background: var(--primary);
+      border-radius: 2px 2px 0 0;
+    }
+
+    .container {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tab-panel.active {
+      display: flex;
+    }
+
+    /* Subtle Material 3 section cards */
+    .card {
+      background: var(--surface-variant);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card-white {
+      background: var(--surface);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .card-title {
+      font-family: "Google Sans", "Roboto", sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-primary);
+      letter-spacing: 0.1px;
+    }
+
+    .muted {
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    /* Form controls */
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .field label {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    select,
+    input[type="text"],
+    input[type="number"] {
+      width: 100%;
+      height: 30px;
+      padding: 0 8px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 12px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    select:focus,
+    input[type="text"]:focus,
+    input[type="number"]:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 1px var(--border-focus);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* Toggle row */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 2px 0;
+    }
+
+    .toggle-label {
+      font-size: 12px;
+      color: var(--text-primary);
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 32px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #bdc1c6;
+      border-radius: 18px;
+      transition: 0.15s;
+    }
+
+    .slider::before {
+      position: absolute;
+      content: "";
+      height: 14px;
+      width: 14px;
+      left: 2px;
+      bottom: 2px;
+      background-color: white;
+      border-radius: 50%;
+      transition: 0.15s;
+    }
+
+    .switch input:checked + .slider {
+      background-color: var(--primary);
+    }
+
+    .switch input:checked + .slider::before {
+      transform: translateX(14px);
+    }
+
+    /* Buttons */
+    .btn-primary {
+      width: 100%;
+      height: 36px;
+      border: none;
+      border-radius: 18px;
+      background: var(--primary);
+      color: #ffffff;
+      font-family: "Google Sans", "Roboto", sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s, box-shadow 0.15s;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      box-shadow: 0 1px 2px rgba(60, 64, 67, 0.3);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      height: 32px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--surface);
+      color: var(--primary);
+      font-family: "Google Sans", "Roboto", sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary-soft);
+      border-color: #d2e3fc;
+    }
+
+    .text-link {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 0;
+      text-decoration: none;
+    }
+
+    .text-link:hover {
+      text-decoration: underline;
+    }
+
+    .icon-btn {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 12px;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-hover);
+      color: var(--text-primary);
+    }
+
+    /* Status chips & alerts */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .chip-pro {
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .chip-free {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .alert {
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      line-height: 1.35;
+      display: none;
+    }
+
+    .alert.show {
+      display: block;
+    }
+
+    .alert-error {
+      background: var(--error-bg);
+      color: var(--error-text);
+    }
+
+    .alert-warning {
+      background: var(--warning-bg);
+      color: var(--warning-text);
+    }
+
+    .alert-success {
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    /* Results summary */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .metric-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 8px;
+    }
+
+    .metric-val {
+      font-family: "Google Sans", "Roboto", sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .metric-val.green { color: var(--success-text); }
+    .metric-val.amber { color: var(--warning-text); }
+
+    .metric-lbl {
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .jump-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .jump-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 8px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .jump-btn:hover {
+      background: var(--primary-soft);
+      border-color: #d2e3fc;
+    }
+
+    /* Alias rules list */
+    .alias-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .alias-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 7px 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+
+    .alias-text {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .alias-pattern {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .alias-target {
+      font-size: 11px;
+      color: var(--text-secondary);
+      word-break: break-word;
+    }
+
+    .footer-note {
+      font-size: 11px;
+      color: var(--text-secondary);
+      text-align: center;
+      padding: 4px 0 8px;
+    }
+
+    details summary {
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-primary);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 2px 0;
+    }
+  </style>
+</head>
+<body>
+  <nav class="tab-bar" role="tablist">
+    <button class="tab-btn active" data-tab="reconcile" role="tab" aria-selected="true">Reconcile</button>
+    <button class="tab-btn" data-tab="rules" role="tab" aria-selected="false">Rules</button>
+    <button class="tab-btn" data-tab="license" role="tab" aria-selected="false">License</button>
+  </nav>
+
+  <main class="container">
+    <div id="globalAlert" class="alert" role="status"></div>
+
+    <!-- TAB 1: RECONCILE -->
+    <section id="tab-reconcile" class="tab-panel active">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Bank Statement</span>
+          <button class="text-link" id="refreshBtn" type="button" title="Refresh sheet list">Refresh</button>
+        </div>
+        <div class="field">
+          <label for="bankSheet">Sheet</label>
+          <select id="bankSheet"></select>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="bankDateCol">Date</label>
+            <select id="bankDateCol"></select>
+          </div>
+          <div class="field">
+            <label for="bankAmtCol">Amount</label>
+            <select id="bankAmtCol"></select>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="bankDescCol">Description</label>
+            <select id="bankDescCol"></select>
+          </div>
+          <div class="field">
+            <label for="bankRefCol">Reference</label>
+            <select id="bankRefCol"></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Invoices / Ledger</span>
+        </div>
+        <div class="field">
+          <label for="invSheet">Sheet</label>
+          <select id="invSheet"></select>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="invDateCol">Date</label>
+            <select id="invDateCol"></select>
+          </div>
+          <div class="field">
+            <label for="invAmtCol">Amount</label>
+            <select id="invAmtCol"></select>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="invDescCol">Counterparty</label>
+            <select id="invDescCol"></select>
+          </div>
+          <div class="field">
+            <label for="invRefCol">Invoice #</label>
+            <select id="invRefCol"></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <details open>
+          <summary>
+            <span>Matching Rules</span>
+            <span class="muted">±5d · 3% fee</span>
+          </summary>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
+            <div class="grid-2">
+              <div class="field">
+                <label for="dateWindow">Date window (±d)</label>
+                <input id="dateWindow" type="number" min="0" max="60" value="5">
+              </div>
+              <div class="field">
+                <label for="feePct">Fee tolerance (%)</label>
+                <input id="feePct" type="number" min="0" max="20" step="0.5" value="3">
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="feeFlat">Max flat fee</label>
+                <input id="feeFlat" type="number" min="0" max="500" step="0.5" value="5">
+              </div>
+              <div class="field">
+                <label for="minFuzzy">Min fuzzy (%)</label>
+                <input id="minFuzzy" type="number" min="30" max="100" value="60">
+              </div>
+            </div>
+            <div class="toggle-row">
+              <span class="toggle-label">Detect partial / split payments</span>
+              <label class="switch">
+                <input id="enableSplit" type="checkbox" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="toggle-row">
+              <span class="toggle-label">Flag suspect duplicates</span>
+              <label class="switch">
+                <input id="enableDupes" type="checkbox" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <button id="runBtn" class="btn-primary" type="button">Run reconciliation</button>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:0 2px;">
+        <span class="muted" id="tierCaption">Free tier · up to 50 bank rows</span>
+        <button id="sampleBtn" class="text-link" type="button">Load sample data</button>
+      </div>
+
+      <!-- Inline Results Card -->
+      <div id="resultsCard" class="card card-white" style="display:none;">
+        <div class="card-header">
+          <span class="card-title">Last Run Summary</span>
+          <span class="chip chip-pro" id="reconciledValChip">€0.00</span>
+        </div>
+        <div class="metrics-grid">
+          <div class="metric-box">
+            <div class="metric-val green" id="resMatched">0</div>
+            <div class="metric-lbl">Matched</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-val amber" id="resUnmatched">0</div>
+            <div class="metric-lbl">Unmatched</div>
+          </div>
+        </div>
+        <div id="resDupeNote" class="muted" style="display:none;"></div>
+        <div id="resLimitNote" class="alert alert-warning" style="margin:0;"></div>
+        <div class="jump-list">
+          <button class="jump-btn" type="button" data-sheet="MatchLedger_Matched">
+            <span>Open MatchLedger_Matched</span><span>→</span>
+          </button>
+          <button class="jump-btn" type="button" data-sheet="MatchLedger_Unmatched">
+            <span>Open MatchLedger_Unmatched</span><span>→</span>
+          </button>
+          <button class="jump-btn" type="button" data-sheet="MatchLedger_Audit">
+            <span>Open MatchLedger_Audit</span><span>→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: RULES -->
+    <section id="tab-rules" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Vendor Alias Rules</span>
+        </div>
+        <p class="muted">Map cryptic bank descriptors to invoice counterparties. Saved in <code>_MatchLedger_Rules</code>.</p>
+        <div class="field">
+          <label for="aliasBankInput">Bank text contains</label>
+          <input id="aliasBankInput" type="text" placeholder="e.g. AMZN MKTP LU">
+        </div>
+        <div class="field">
+          <label for="aliasInvInput">Matches invoice counterparty</label>
+          <input id="aliasInvInput" type="text" placeholder="e.g. Amazon Web Services">
+        </div>
+        <button id="addAliasBtn" class="btn-primary" type="button" style="height:32px;font-size:12px;">Save alias rule</button>
+      </div>
+
+      <div class="card card-white">
+        <div class="card-header">
+          <span class="card-title">Saved Aliases</span>
+          <span class="muted" id="aliasCount">0 rules</span>
+        </div>
+        <div id="aliasList" class="alias-list">
+          <div class="muted">No vendor aliases saved yet.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: LICENSE -->
+    <section id="tab-license" class="tab-panel">
+      <div class="card card-white">
+        <div class="card-header">
+          <span class="card-title">Current Plan</span>
+          <span id="licenseChip" class="chip chip-free">Free</span>
+        </div>
+        <p class="muted" id="licenseDesc">
+          Free tier reconciles up to 50 bank rows per run with all 5 matching passes included.
+        </p>
+        <div class="divider"></div>
+        <div class="field">
+          <label for="licenseKeyInput">Gumroad License Key</label>
+          <input id="licenseKeyInput" type="text" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" autocomplete="off">
+        </div>
+        <button id="activateBtn" class="btn-primary" type="button" style="height:34px;">Activate license</button>
+        <button id="deactivateBtn" class="btn-secondary" type="button" style="display:none;">Deactivate on this account</button>
+      </div>
+
+      <div class="card">
+        <span class="card-title">MatchLedger Pro</span>
+        <p class="muted">Unlimited bank &amp; invoice rows per run, unlimited vendor alias rules, and priority email support.</p>
+        <a id="upgradeLink" class="btn-secondary" href="https://netmend.gumroad.com/l/matchledger-pro" target="_blank" rel="noopener">
+          Get Pro license on Gumroad →
+        </a>
+      </div>
+
+      <div class="footer-note">
+        100% local in Google Sheets · Zero spreadsheet data leaves Google.<br>
+        Pedro Carvalho Apps · dayinportugal@gmail.com
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var appState = {
+        sheets: [],
+        aliases: [],
+        license: { active: false, plan: "Free", rowLimit: 50 },
+        upgradeUrl: "https://netmend.gumroad.com/l/matchledger-pro"
+      };
+
+      var initialTab = "<?= typeof initialTab !== 'undefined' ? initialTab : 'reconcile' ?>";
+      if (initialTab.indexOf("<?") === 0) initialTab = "reconcile";
+
+      // Tab navigation
+      var tabBtns = document.querySelectorAll(".tab-btn");
+      function setTab(tabName) {
+        tabBtns.forEach(function (b) {
+          var isMatch = b.getAttribute("data-tab") === tabName;
+          b.classList.toggle("active", isMatch);
+          b.setAttribute("aria-selected", isMatch ? "true" : "false");
+        });
+        document.querySelectorAll(".tab-panel").forEach(function (p) {
+          p.classList.toggle("active", p.id === "tab-" + tabName);
+        });
+      }
+      tabBtns.forEach(function (b) {
+        b.addEventListener("click", function () {
+          clearAlert();
+          setTab(b.getAttribute("data-tab"));
+        });
+      });
+
+      function showAlert(msg, type) {
+        var el = document.getElementById("globalAlert");
+        el.textContent = msg;
+        el.className = "alert show alert-" + (type || "error");
+      }
+
+      function clearAlert() {
+        var el = document.getElementById("globalAlert");
+        el.className = "alert";
+        el.textContent = "";
+      }
+
+      function populateColumnSelect(selectEl, headers, selectedIdx, allowNone) {
+        selectEl.innerHTML = "";
+        if (allowNone) {
+          var optNone = document.createElement("option");
+          optNone.value = "-1";
+          optNone.textContent = "(None)";
+          selectEl.appendChild(optNone);
+        }
+        headers.forEach(function (h, idx) {
+          var opt = document.createElement("option");
+          opt.value = String(idx);
+          opt.textContent = h || ("Column " + (idx + 1));
+          selectEl.appendChild(opt);
+        });
+        if (selectedIdx !== undefined && selectedIdx !== null && selectedIdx >= 0 && selectedIdx < headers.length) {
+          selectEl.value = String(selectedIdx);
+        } else if (allowNone) {
+          selectEl.value = "-1";
+        }
+      }
+
+      function findSheetMeta(name) {
+        for (var i = 0; i < appState.sheets.length; i++) {
+          if (appState.sheets[i].name === name) return appState.sheets[i];
+        }
+        return null;
+      }
+
+      function updateBankColumns() {
+        var meta = findSheetMeta(document.getElementById("bankSheet").value);
+        var headers = meta ? meta.headers : [];
+        var det = meta ? meta.detected : {};
+        populateColumnSelect(document.getElementById("bankDateCol"), headers, det.dateCol, false);
+        populateColumnSelect(document.getElementById("bankAmtCol"), headers, det.amountCol, false);
+        populateColumnSelect(document.getElementById("bankDescCol"), headers, det.descriptionCol, false);
+        populateColumnSelect(document.getElementById("bankRefCol"), headers, det.referenceCol, true);
+      }
+
+      function updateInvColumns() {
+        var meta = findSheetMeta(document.getElementById("invSheet").value);
+        var headers = meta ? meta.headers : [];
+        var det = meta ? meta.detected : {};
+        populateColumnSelect(document.getElementById("invDateCol"), headers, det.dateCol, false);
+        populateColumnSelect(document.getElementById("invAmtCol"), headers, det.amountCol, false);
+        populateColumnSelect(document.getElementById("invDescCol"), headers, det.descriptionCol, false);
+        populateColumnSelect(document.getElementById("invRefCol"), headers, det.referenceCol, true);
+      }
+
+      function renderAliases(aliases) {
+        appState.aliases = aliases || [];
+        var list = document.getElementById("aliasList");
+        document.getElementById("aliasCount").textContent = appState.aliases.length + (appState.aliases.length === 1 ? " rule" : " rules");
+        list.innerHTML = "";
+        if (!appState.aliases.length) {
+          var empty = document.createElement("div");
+          empty.className = "muted";
+          empty.textContent = "No vendor aliases saved yet.";
+          list.appendChild(empty);
+          return;
+        }
+        appState.aliases.forEach(function (a) {
+          var row = document.createElement("div");
+          row.className = "alias-item";
+          var textWrap = document.createElement("div");
+          textWrap.className = "alias-text";
+          var pat = document.createElement("span");
+          pat.className = "alias-pattern";
+          pat.textContent = a.bankPattern;
+          var tgt = document.createElement("span");
+          tgt.className = "alias-target";
+          tgt.textContent = "→ " + a.invoiceName;
+          textWrap.appendChild(pat);
+          textWrap.appendChild(tgt);
+
+          var delBtn = document.createElement("button");
+          delBtn.className = "icon-btn";
+          delBtn.type = "button";
+          delBtn.title = "Remove rule";
+          delBtn.textContent = "✕";
+          delBtn.addEventListener("click", function () {
+            if (typeof google === "undefined" || !google.script) return;
+            google.script.run
+              .withSuccessHandler(renderAliases)
+              .withFailureHandler(function (err) { showAlert(err.message, "error"); })
+              .deleteVendorAlias(a.bankPattern);
+          });
+
+          row.appendChild(textWrap);
+          row.appendChild(delBtn);
+          list.appendChild(row);
+        });
+      }
+
+      function renderLicense(lic) {
+        appState.license = lic || { active: false, plan: "Free", rowLimit: 50 };
+        var chip = document.getElementById("licenseChip");
+        var desc = document.getElementById("licenseDesc");
+        var caption = document.getElementById("tierCaption");
+        var deactivateBtn = document.getElementById("deactivateBtn");
+
+        if (appState.license.active) {
+          chip.className = "chip chip-pro";
+          chip.textContent = appState.license.plan || "Pro";
+          desc.textContent = "Unlimited bank & invoice rows enabled on your Google account.";
+          caption.textContent = (appState.license.plan || "Pro") + " active · unlimited rows";
+          deactivateBtn.style.display = "inline-flex";
+        } else {
+          chip.className = "chip chip-free";
+          chip.textContent = "Free";
+          desc.textContent = "Free tier reconciles up to 50 bank rows per run with all 5 matching passes included.";
+          caption.textContent = "Free tier · up to 50 bank rows";
+          deactivateBtn.style.display = "none";
+        }
+      }
+
+      function hydrateContext(ctx) {
+        appState.sheets = ctx.sheets || [];
+        if (ctx.upgradeUrl) {
+          appState.upgradeUrl = ctx.upgradeUrl;
+          document.getElementById("upgradeLink").href = ctx.upgradeUrl;
+        }
+
+        var bankSel = document.getElementById("bankSheet");
+        var invSel = document.getElementById("invSheet");
+        bankSel.innerHTML = "";
+        invSel.innerHTML = "";
+
+        appState.sheets.forEach(function (sh) {
+          var opt1 = document.createElement("option");
+          opt1.value = sh.name;
+          opt1.textContent = sh.name + " (" + sh.rowCount + ")";
+          bankSel.appendChild(opt1);
+
+          var opt2 = document.createElement("option");
+          opt2.value = sh.name;
+          opt2.textContent = sh.name + " (" + sh.rowCount + ")";
+          invSel.appendChild(opt2);
+        });
+
+        // Smart default selection for Bank & Invoice tabs
+        var bankMatch = appState.sheets.find(function (s) { return /bank|statement|extrato/i.test(s.name); });
+        var invMatch = appState.sheets.find(function (s) { return /inv|fatura|ledger|bill/i.test(s.name); });
+        if (bankMatch) bankSel.value = bankMatch.name;
+        if (invMatch) {
+          invSel.value = invMatch.name;
+        } else if (appState.sheets.length >= 2) {
+          invSel.value = appState.sheets[1].name;
+        }
+
+        updateBankColumns();
+        updateInvColumns();
+        renderAliases(ctx.aliases || []);
+        renderLicense(ctx.license);
+      }
+
+      function loadContext() {
+        if (typeof google === "undefined" || !google.script) return;
+        google.script.run
+          .withSuccessHandler(hydrateContext)
+          .withFailureHandler(function (err) { showAlert(err.message || "Failed to load sheets.", "error"); })
+          .getSpreadsheetContext();
+      }
+
+      document.getElementById("bankSheet").addEventListener("change", updateBankColumns);
+      document.getElementById("invSheet").addEventListener("change", updateInvColumns);
+      document.getElementById("refreshBtn").addEventListener("click", loadContext);
+
+      document.getElementById("sampleBtn").addEventListener("click", function () {
+        if (typeof google === "undefined" || !google.script) return;
+        clearAlert();
+        var btn = document.getElementById("sampleBtn");
+        btn.disabled = true;
+        btn.textContent = "Creating...";
+        google.script.run
+          .withSuccessHandler(function () {
+            btn.disabled = false;
+            btn.textContent = "Load sample data";
+            showAlert("Sample sheets created. Click 'Run reconciliation' to test.", "success");
+            loadContext();
+          })
+          .withFailureHandler(function (err) {
+            btn.disabled = false;
+            btn.textContent = "Load sample data";
+            showAlert(err.message, "error");
+          })
+          .createSampleData();
+      });
+
+      document.getElementById("runBtn").addEventListener("click", function () {
+        if (typeof google === "undefined" || !google.script) return;
+        clearAlert();
+        var btn = document.getElementById("runBtn");
+        btn.disabled = true;
+        btn.textContent = "Reconciling...";
+
+        var payload = {
+          bankSheet: document.getElementById("bankSheet").value,
+          invoiceSheet: document.getElementById("invSheet").value,
+          bankMapping: {
+            dateCol: Number(document.getElementById("bankDateCol").value),
+            amountCol: Number(document.getElementById("bankAmtCol").value),
+            descriptionCol: Number(document.getElementById("bankDescCol").value),
+            referenceCol: Number(document.getElementById("bankRefCol").value)
+          },
+          invoiceMapping: {
+            dateCol: Number(document.getElementById("invDateCol").value),
+            amountCol: Number(document.getElementById("invAmtCol").value),
+            descriptionCol: Number(document.getElementById("invDescCol").value),
+            referenceCol: Number(document.getElementById("invRefCol").value)
+          },
+          dateWindowDays: Number(document.getElementById("dateWindow").value),
+          feeTolerancePct: Number(document.getElementById("feePct").value),
+          feeToleranceFlat: Number(document.getElementById("feeFlat").value),
+          minFuzzyScore: Number(document.getElementById("minFuzzy").value),
+          enableSplitDetection: document.getElementById("enableSplit").checked,
+          enableDuplicateDetection: document.getElementById("enableDupes").checked
+        };
+
+        google.script.run
+          .withSuccessHandler(function (res) {
+            btn.disabled = false;
+            btn.textContent = "Run reconciliation";
+            var s = res.summary;
+            document.getElementById("resultsCard").style.display = "flex";
+            document.getElementById("resMatched").textContent = String(s.matchedCount);
+            document.getElementById("resUnmatched").textContent = String(s.unmatchedBankCount + s.unmatchedInvoiceCount);
+            document.getElementById("reconciledValChip").textContent = s.totalReconciledValue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+            var dupeEl = document.getElementById("resDupeNote");
+            if (s.suspectDuplicatesCount > 0) {
+              dupeEl.style.display = "block";
+              dupeEl.textContent = "⚠ " + s.suspectDuplicatesCount + " suspect duplicate pair(s) flagged in Unmatched tab.";
+            } else {
+              dupeEl.style.display = "none";
+            }
+
+            var limEl = document.getElementById("resLimitNote");
+            if (s.freeTierLimitReached) {
+              limEl.className = "alert show alert-warning";
+              limEl.textContent = "Free tier processed the first 50 bank rows (" + s.skippedBankRows + " skipped). Activate Pro in License tab for unlimited rows.";
+            } else {
+              limEl.className = "alert";
+              limEl.textContent = "";
+            }
+          })
+          .withFailureHandler(function (err) {
+            btn.disabled = false;
+            btn.textContent = "Run reconciliation";
+            showAlert(err.message || "Reconciliation failed.", "error");
+          })
+          .runReconciliation(payload);
+      });
+
+      document.querySelectorAll(".jump-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          if (typeof google === "undefined" || !google.script) return;
+          google.script.run.navigateToSheet(btn.getAttribute("data-sheet"));
+        });
+      });
+
+      document.getElementById("addAliasBtn").addEventListener("click", function () {
+        if (typeof google === "undefined" || !google.script) return;
+        clearAlert();
+        var bp = document.getElementById("aliasBankInput").value.trim();
+        var inv = document.getElementById("aliasInvInput").value.trim();
+        if (!bp || !inv) {
+          showAlert("Enter both a bank text pattern and an invoice counterparty.", "error");
+          return;
+        }
+        google.script.run
+          .withSuccessHandler(function (aliases) {
+            document.getElementById("aliasBankInput").value = "";
+            document.getElementById("aliasInvInput").value = "";
+            renderAliases(aliases);
+            showAlert("Vendor alias saved.", "success");
+          })
+          .withFailureHandler(function (err) { showAlert(err.message, "error"); })
+          .saveVendorAlias(bp, inv);
+      });
+
+      document.getElementById("activateBtn").addEventListener("click", function () {
+        if (typeof google === "undefined" || !google.script) return;
+        clearAlert();
+        var key = document.getElementById("licenseKeyInput").value.trim();
+        var btn = document.getElementById("activateBtn");
+        btn.disabled = true;
+        btn.textContent = "Verifying...";
+        google.script.run
+          .withSuccessHandler(function (res) {
+            btn.disabled = false;
+            btn.textContent = "Activate license";
+            if (res.active) {
+              document.getElementById("licenseKeyInput").value = "";
+              renderLicense(res);
+              showAlert(res.message || "Pro license activated.", "success");
+            } else {
+              showAlert(res.error || "License verification failed.", "error");
+            }
+          })
+          .withFailureHandler(function (err) {
+            btn.disabled = false;
+            btn.textContent = "Activate license";
+            showAlert(err.message, "error");
+          })
+          .verifyLicenseKey(key);
+      });
+
+      document.getElementById("deactivateBtn").addEventListener("click", function () {
+        if (typeof google === "undefined" || !google.script) return;
+        clearAlert();
+        google.script.run
+          .withSuccessHandler(function (res) {
+            renderLicense(res);
+            showAlert("License removed from this Google account.", "success");
+          })
+          .clearLicenseKey();
+      });
+
+      setTab(initialTab);
+      loadContext();
+    })();
+  </script>
+</body>
+</html>

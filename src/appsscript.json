@@ -1,0 +1,30 @@
+{
+  "timeZone": "UTC",
+  "exceptionLogging": "STACKDRIVER",
+  "runtimeVersion": "V8",
+  "oauthScopes": [
+    "https://www.googleapis.com/auth/spreadsheets.currentonly",
+    "https://www.googleapis.com/auth/script.container.ui",
+    "https://www.googleapis.com/auth/script.external_request"
+  ],
+  "addOns": {
+    "common": {
+      "name": "MatchLedger",
+      "logoUrl": "https://dayinportugal-coder.github.io/matchledger-sheets/assets/logo-128.png",
+      "layoutProperties": {
+        "primaryColor": "#1A73E8",
+        "secondaryColor": "#185ABC"
+      },
+      "openLinkUrlPrefixes": [
+        "https://dayinportugal-coder.github.io/matchledger-sheets/",
+        "https://gumroad.com/",
+        "https://netmend.gumroad.com/"
+      ]
+    },
+    "sheets": {
+      "homepageTrigger": {
+        "runFunction": "onOpen"
+      }
+    }
+  }
+}

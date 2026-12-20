@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Support — MatchLedger for Google Sheets</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">M</span>
+        <span>MatchLedger</span>
+      </a>
+      <nav>
+        <a href="index.html">Overview</a>
+        <a href="docs.html">Documentation</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html" class="active">Support</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+
+    <h1>Support</h1>
+    <p class="lead">Need help with MatchLedger for Google Sheets? We respond to all support emails promptly.</p>
+
+    <div class="card" style="margin-bottom:24px;">
+      <h3>Email Support</h3>
+      <p style="margin-bottom:0;">Reach Pedro Carvalho Apps at <a href="mailto:dayinportugal@gmail.com"><strong>dayinportugal@gmail.com</strong></a>. Please include a brief description of the issue (no need to send confidential bank statements).</p>
+    </div>
+
+    <h2>Frequently Asked Questions</h2>
+    <h3>Does MatchLedger send my bank statements to any external server?</h3>
+    <p>No. MatchLedger runs entirely inside Google Apps Script using the <code>spreadsheets.currentonly</code> scope. The only external request ever made is to Gumroad's API if you activate a Pro license key.</p>
+
+    <h3>Why did MatchLedger only process 50 rows?</h3>
+    <p>The Free tier processes up to 50 bank rows per run with all 5 matching passes enabled. Enter a Pro license key in the <strong>License</strong> tab to unlock unlimited rows.</p>
+
+    <h3>How do I handle cryptic bank descriptions like "AMZN MKTP LU"?</h3>
+    <p>Open the <strong>Rules</strong> tab in the MatchLedger sidebar, add <code>AMZN MKTP LU</code> → <code>Amazon Web Services</code>, and re-run reconciliation. Future runs will match it automatically.</p>
+
+  </main>
+  <footer>
+    <div class="footer-wrap">
+      <div>© 2026 Pedro Carvalho Apps · Support: <a href="mailto:dayinportugal@gmail.com" style="margin-left:0;">dayinportugal@gmail.com</a></div>
+      <div>
+        <a href="docs.html">Docs</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="support.html">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

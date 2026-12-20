@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documentation — MatchLedger for Google Sheets</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">M</span>
+        <span>MatchLedger</span>
+      </a>
+      <nav>
+        <a href="index.html">Overview</a>
+        <a href="docs.html" class="active">Documentation</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+
+    <h1>Documentation</h1>
+    <p class="lead">Everything you need to run accurate bank-to-invoice reconciliations in Google Sheets.</p>
+
+    <h2>1. Quick Start</h2>
+    <ol>
+      <li>Open your Google Spreadsheet containing a Bank Statement tab and an Invoices tab.</li>
+      <li>Go to <strong>Extensions → MatchLedger → Open Reconciliation Sidebar</strong>.</li>
+      <li>New to MatchLedger? Click <strong>Load sample data</strong> at the bottom of the sidebar to create realistic European B2B sample tabs in one click.</li>
+      <li>Verify the auto-detected Date, Amount, Description, and Reference columns.</li>
+      <li>Click <strong>Run reconciliation</strong>.</li>
+    </ol>
+
+    <h2>2. The 5-Pass Matching Engine</h2>
+    <table>
+      <thead>
+        <tr><th>Pass</th><th>Match Type</th><th>How it works</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td><code>EXACT</code> / <code>EXACT_REF</code></td><td>Matches identical amounts within your configured date window (default ±5 days), prioritizing matching invoice references.</td></tr>
+        <tr><td>2</td><td><code>FEE_TOLERANCE</code> / <code>ALIAS</code></td><td>Matches bank payouts where Stripe, PayPal, or wire fees reduce the settled amount within your flat or percentage tolerance, and flags the exact fee difference.</td></tr>
+        <tr><td>3</td><td><code>FUZZY</code></td><td>Uses normalized Levenshtein + token-overlap scoring (0–100%) plus your saved vendor aliases across a wider date window.</td></tr>
+        <tr><td>4</td><td><code>SPLIT_BANK</code> / <code>SPLIT_INVOICE</code></td><td>Detects 2–4 partial bank transfers summing to 1 invoice, or 1 consolidated bank payout covering 2–4 invoices.</td></tr>
+        <tr><td>5</td><td>Suspect Duplicates</td><td>Flags pairs of transactions with the same amount, within ±1 day, and ≥70% description similarity inside either sheet.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>3. Vendor Alias Rules</h2>
+    <p>Bank feeds often abbreviate merchant names (for example, <code>AMZN MKTP LU</code> instead of <code>Amazon Web Services</code>). Open the <strong>Rules</strong> tab in the sidebar to map a bank text pattern to an invoice counterparty. Aliases are stored privately in a hidden <code>_MatchLedger_Rules</code> tab inside your spreadsheet.</p>
+
+    <h2>4. Generated Output Tabs</h2>
+    <ul>
+      <li><code>MatchLedger_Matched</code> — Row references, match type, confidence %, bank amount, invoice amount, fee/diff, date difference, and counterparty.</li>
+      <li><code>MatchLedger_Unmatched</code> — Unmatched bank rows, unmatched invoices with nearest candidate hints, and flagged suspect duplicates.</li>
+      <li><code>MatchLedger_Audit</code> — Append-only history of every run with UTC timestamp, source sheets, rules used, matched counts, and total reconciled value.</li>
+    </ul>
+
+  </main>
+  <footer>
+    <div class="footer-wrap">
+      <div>© 2026 Pedro Carvalho Apps · Support: <a href="mailto:dayinportugal@gmail.com" style="margin-left:0;">dayinportugal@gmail.com</a></div>
+      <div>
+        <a href="docs.html">Docs</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="support.html">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

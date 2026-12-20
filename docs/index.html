@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bank & Invoice Reconciliation — MatchLedger for Google Sheets</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">M</span>
+        <span>MatchLedger</span>
+      </a>
+      <nav>
+        <a href="index.html" class="active">Overview</a>
+        <a href="docs.html">Documentation</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+
+    <section class="hero">
+      <span class="badge">Google Sheets Editor Add-on</span>
+      <h1>Bank &amp; Invoice Reconciliation directly inside Google Sheets</h1>
+      <p class="lead">
+        MatchLedger reconciles bank statements against invoices in seconds — handling European &amp; US currency formats, Stripe/PayPal fees, fuzzy vendor names, partial payments, and suspect duplicates without your spreadsheet data ever leaving Google.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="docs.html">Read Documentation</a>
+        <a class="btn btn-secondary" href="privacy.html">Privacy &amp; Security</a>
+      </div>
+    </section>
+
+    <h2>Built for finance teams, accountants, and small businesses</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>5-Pass Matching Engine</h3>
+        <p>Exact reference matching, configurable fee tolerance (% or flat), fuzzy counterparty similarity, vendor alias rules, and split/batch payment detection.</p>
+      </div>
+      <div class="card">
+        <h3>EU &amp; US Format Native</h3>
+        <p>Parses <code>1.234,56 €</code>, <code>$1,234.56</code>, <code>DD/MM/YYYY</code>, <code>MM/DD/YYYY</code>, and ISO dates automatically without manual formula cleanup.</p>
+      </div>
+      <div class="card">
+        <h3>Audit-Ready Output Tabs</h3>
+        <p>Generates clean <code>MatchLedger_Matched</code>, <code>MatchLedger_Unmatched</code>, and append-only <code>MatchLedger_Audit</code> sheets in one click.</p>
+      </div>
+      <div class="card">
+        <h3>Zero Data Exfiltration</h3>
+        <p>Uses Google's minimal <code>spreadsheets.currentonly</code> scope. Your bank statements and invoices stay 100% inside your Google Spreadsheet.</p>
+      </div>
+    </div>
+
+    <h2>Simple Pricing</h2>
+    <table>
+      <thead>
+        <tr><th>Plan</th><th>Included</th><th>Rows per Run</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Free</strong></td>
+          <td>All 5 matching passes, duplicate detection, vendor aliases, audit log, 1-click sample data</td>
+          <td>Up to 50 bank rows</td>
+        </tr>
+        <tr>
+          <td><strong>MatchLedger Pro</strong></td>
+          <td>Everything in Free + unlimited rows + priority email support (activated via Gumroad license key)</td>
+          <td>Unlimited</td>
+        </tr>
+      </tbody>
+    </table>
+
+  </main>
+  <footer>
+    <div class="footer-wrap">
+      <div>© 2026 Pedro Carvalho Apps · Support: <a href="mailto:dayinportugal@gmail.com" style="margin-left:0;">dayinportugal@gmail.com</a></div>
+      <div>
+        <a href="docs.html">Docs</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="support.html">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

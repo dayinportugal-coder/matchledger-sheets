@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="google-site-verification" content="v2spxX30j-b6AgqfJEBOlAKYv5u5RGlog5oxNXusThg" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Google Sheets Bank Reconciliation Add-on — Reconcile Bank Statements &amp; Invoices | MatchLedger</title>
+  <meta name="description" content="Reconcile bank statements against invoices directly inside Google Sheets. Handles EU &amp; US currency formats, Stripe/PayPal fee tolerance, fuzzy vendor names, partial payments, and duplicate alerts — without data leaving your spreadsheet.">
+  <link rel="canonical" href="https://dayinportugal-coder.github.io/matchledger-sheets/google-sheets-bank-reconciliation.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Google Sheets Bank Reconciliation Add-on — Reconcile Bank Statements &amp; Invoices">
+  <meta property="og:description" content="Compare MatchLedger vs manual VLOOKUP formulas and external reconciliation platforms. Minimal spreadsheets.currentonly scope, free up to 50 rows/run, Pro €12/mo.">
+  <meta property="og:url" content="https://dayinportugal-coder.github.io/matchledger-sheets/google-sheets-bank-reconciliation.html">
+  <meta property="og:site_name" content="MatchLedger by Pedro Carvalho Apps">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "MatchLedger for Google Sheets",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Google Sheets",
+      "url": "https://dayinportugal-coder.github.io/matchledger-sheets/",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Pedro Carvalho Apps",
+        "email": "dayinportugal@gmail.com"
+      },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Free",
+          "price": "0",
+          "priceCurrency": "EUR",
+          "description": "Up to 50 bank rows per run with all 5 matching passes, duplicate detection, vendor aliases, and audit log."
+        },
+        {
+          "@type": "Offer",
+          "name": "MatchLedger Pro (Monthly)",
+          "price": "12",
+          "priceCurrency": "EUR",
+          "url": "https://netmend.gumroad.com/l/ixixlx",
+          "description": "Unlimited rows per run plus priority email support."
+        },
+        {
+          "@type": "Offer",
+          "name": "MatchLedger Pro (Annual)",
+          "price": "99",
+          "priceCurrency": "EUR",
+          "url": "https://netmend.gumroad.com/l/ixixlx",
+          "description": "Unlimited rows per run plus priority email support, billed annually."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do you reconcile a bank statement and invoices in Google Sheets without fragile VLOOKUP formulas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "MatchLedger runs a 5-pass matching engine inside Google Sheets: exact amount and reference matches, fee-tolerance matches (such as Stripe, PayPal, or wire fees), fuzzy vendor name matching, saved vendor aliases, and partial/split payment grouping — plus duplicate alerts and structured output tabs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does MatchLedger upload my bank statements to an external server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. MatchLedger uses Google's minimal spreadsheets.currentonly scope so it can only access the active spreadsheet you run it on. All reconciliation logic runs inside Google Apps Script and your financial rows stay in your Google Sheet."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does MatchLedger support European currency and date formats?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. MatchLedger natively parses European formats like 1.234,56 € and DD/MM/YYYY alongside US formats like $1,234.56, MM/DD/YYYY, and ISO YYYY-MM-DD dates."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">M</span>
+        <span>MatchLedger</span>
+      </a>
+      <nav>
+        <a href="index.html">Overview</a>
+        <a href="docs.html">Documentation</a>
+        <a href="google-sheets-bank-reconciliation.html" class="active">Comparison</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="badge">Google Sheets Bank Reconciliation Guide</span>
+      <h1>Reconcile Bank Statements &amp; Invoices Directly Inside Google Sheets</h1>
+      <p class="lead">
+        Bookkeepers, fractional CFOs, and small agencies often export CSVs from banks and invoicing tools into Google
+        Sheets every month — then lose hours fixing broken <code>VLOOKUP</code> formulas, European decimal separators,
+        payment processor fees, and split payments. MatchLedger automates the entire reconciliation pass inside your
+        open spreadsheet.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://netmend.gumroad.com/l/ixixlx" rel="noopener">Get MatchLedger Pro (€12/mo)</a>
+        <a class="btn btn-secondary" href="docs.html">Read Setup Guide</a>
+        <a class="btn btn-secondary" href="privacy.html">Privacy &amp; OAuth Scope</a>
+      </div>
+    </section>
+
+    <h2>MatchLedger vs. Manual Formulas vs. External Accounting Suites</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Evaluation Criteria</th>
+          <th>MatchLedger for Google Sheets</th>
+          <th>Manual VLOOKUP / XLOOKUP Sheets</th>
+          <th>External Cloud Reconciliation Suites</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Exact &amp; Fee-Tolerant Matching</strong></td>
+          <td>5-pass engine: exact, fee tolerance (Stripe/PayPal/bank fees), fuzzy vendor names, saved aliases &amp; partial/split payments</td>
+          <td>Exact matches only; breaks when a €2.90 processor fee or typo appears</td>
+          <td>Automated rules, typically tied to a full accounting platform</td>
+        </tr>
+        <tr>
+          <td><strong>EU &amp; US Formats</strong></td>
+          <td>Natively parses <code>1.234,56 €</code>, <code>$1,234.56</code>, <code>DD/MM/YYYY</code>, <code>MM/DD/YYYY</code> &amp; ISO dates</td>
+          <td>Requires manual find-and-replace or locale conversion</td>
+          <td>Depends on bank feed region</td>
+        </tr>
+        <tr>
+          <td><strong>Data Privacy &amp; Access</strong></td>
+          <td>Minimal <code>spreadsheets.currentonly</code> scope; bank rows never leave your Google Sheet</td>
+          <td>Stays in your Google Sheet</td>
+          <td>Requires uploading statements or linking live bank credentials to a third-party server</td>
+        </tr>
+        <tr>
+          <td><strong>Audit Trail</strong></td>
+          <td>Generates <code>MatchLedger_Matched</code>, <code>MatchLedger_Unmatched</code> &amp; append-only <code>MatchLedger_Audit</code> tabs</td>
+          <td>No structured audit log unless built manually</td>
+          <td>Platform-specific reconciliation history</td>
+        </tr>
+        <tr>
+          <td><strong>Duplicate Detection</strong></td>
+          <td>Built-in suspect duplicate flagging before you close the month</td>
+          <td>Manual conditional formatting</td>
+          <td>Usually included</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>How the 5-Pass Reconciliation Engine Works</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>1. Exact &amp; Reference Match</h3>
+        <p>Pairs bank transactions and invoices with matching amounts, invoice numbers, or payment references first.</p>
+      </div>
+      <div class="card">
+        <h3>2. Fee Tolerance</h3>
+        <p>Matches net bank deposits against gross invoice totals when Stripe, PayPal, or wire fees create small differences.</p>
+      </div>
+      <div class="card">
+        <h3>3. Fuzzy Vendor &amp; Saved Aliases</h3>
+        <p>Recognizes truncated bank descriptions and remembers your custom vendor aliases across future monthly runs.</p>
+      </div>
+      <div class="card">
+        <h3>4. Partial &amp; Split Payments</h3>
+        <p>Identifies multi-payment settlements and flags suspect duplicate entries before writing clean output tabs.</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <strong>Privacy by Design:</strong> MatchLedger requests Google's restricted <code>spreadsheets.currentonly</code>
+      scope — it cannot see or read your other Google Drive files. Bank statements and invoice sheets are processed
+      directly inside Google Apps Script.
+    </div>
+
+    <h2>Simple, Transparent Pricing</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Plan</th>
+          <th>Price</th>
+          <th>Included</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Free</strong></td>
+          <td><strong>€0</strong></td>
+          <td>Up to 50 bank rows per run — includes all 5 matching passes, duplicate detection, vendor aliases, audit log, and 1-click sample data</td>
+        </tr>
+        <tr>
+          <td><strong>MatchLedger Pro</strong></td>
+          <td><strong>€12 / month</strong> or <strong>€99 / year</strong></td>
+          <td>Unlimited bank rows per run + priority email support (<a href="https://netmend.gumroad.com/l/ixixlx" rel="noopener">activate via Gumroad license key</a>)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Frequently Asked Questions</h2>
+    <h3>Can I test MatchLedger before connecting real bank exports?</h3>
+    <p>
+      Yes. MatchLedger includes a 1-click sample data generator so you can see the matched, unmatched, and audit tabs
+      in seconds before importing your own bank CSV.
+    </p>
+
+    <h3>How does the Pro license work?</h3>
+    <p>
+      Purchase a monthly (€12/month) or annual (€99/year) subscription on
+      <a href="https://netmend.gumroad.com/l/ixixlx" rel="noopener">Gumroad</a>, paste your license key into the
+      MatchLedger sidebar in Google Sheets, and unlimited rows unlock immediately.
+    </p>
+
+    <h3>Need help with a specific bank CSV format?</h3>
+    <p>
+      Email <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a> and we will help you map your columns.
+    </p>
+  </main>
+
+  <footer>
+    <div class="footer-wrap">
+      <div>&copy; 2026 Pedro Carvalho Apps &middot; Support: <a href="mailto:dayinportugal@gmail.com" style="margin-left:0;">dayinportugal@gmail.com</a></div>
+      <div>
+        <a href="docs.html">Docs</a>
+        <a href="google-sheets-bank-reconciliation.html">Comparison</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="support.html">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

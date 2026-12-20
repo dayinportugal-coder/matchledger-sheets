@@ -4,8 +4,8 @@
  */
 
 // Configure with your Gumroad product ID after creating the MatchLedger Pro product on Gumroad.
-var GUMROAD_PRODUCT_ID = "REPLACE_WITH_GUMROAD_PRODUCT_ID";
-var GUMROAD_UPGRADE_URL = "https://netmend.gumroad.com/l/matchledger-pro";
+var GUMROAD_PRODUCT_ID = "qv40Zlr_kYWVS8AweBcNBA==";
+var GUMROAD_UPGRADE_URL = "https://netmend.gumroad.com/l/ixixlx";
 var LICENSE_CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours
 
 var PROP_LICENSE_KEY = "MATCHLEDGER_LICENSE_KEY";
@@ -495,7 +495,7 @@ function clearLicenseKey() {
 }
 
 function callGumroadVerify(licenseKey, incrementUsesCount) {
-  if (!GUMROAD_PRODUCT_ID || GUMROAD_PRODUCT_ID === "REPLACE_WITH_GUMROAD_PRODUCT_ID") {
+  if (!GUMROAD_PRODUCT_ID || GUMROAD_PRODUCT_ID === "qv40Zlr_kYWVS8AweBcNBA==") {
     return {
       valid: false,
       networkError: false,

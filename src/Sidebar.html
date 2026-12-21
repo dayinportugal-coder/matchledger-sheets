@@ -706,7 +706,7 @@
       </div>
 
       <div class="footer-note">
-        100% local in Google Sheets · Zero spreadsheet data leaves Google.<br>
+        100% local in Google Sheets™ · Zero spreadsheet data leaves Google.<br>
         Pedro Carvalho Apps · dayinportugal@gmail.com
       </div>
     </section>
@@ -1041,7 +1041,7 @@
         var key = document.getElementById("licenseKeyInput").value.trim();
         var btn = document.getElementById("activateBtn");
         btn.disabled = true;
-        btn.textContent = "Verifying...";
+        btn.textContent = "Activating...";
         google.script.run
           .withSuccessHandler(function (res) {
             btn.disabled = false;
@@ -1051,7 +1051,7 @@
               renderLicense(res);
               showAlert(res.message || "Pro license activated.", "success");
             } else {
-              showAlert(res.error || "License verification failed.", "error");
+              showAlert(res.error || "License activation failed.", "error");
             }
           })
           .withFailureHandler(function (err) {

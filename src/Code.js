@@ -1,12 +1,11 @@
 /**
- * MatchLedger — Google Sheets Add-on Host & Gumroad License Verification
+ * MatchLedger — Google Sheets™ Add-on Host & offline license activation
  * Vendor: Pedro Carvalho Apps | Support: dayinportugal@gmail.com
  */
 
 // Configure with your Gumroad product ID after creating the MatchLedger Pro product on Gumroad.
 var GUMROAD_PRODUCT_ID = "qv40Zlr_kYWVS8AweBcNBA==";
 var GUMROAD_UPGRADE_URL = "https://netmend.gumroad.com/l/ixixlx";
-var LICENSE_CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours
 
 var PROP_LICENSE_KEY = "MATCHLEDGER_LICENSE_KEY";
 var PROP_LICENSE_STATUS = "MATCHLEDGER_LICENSE_STATUS";
@@ -377,108 +376,43 @@ function writeSampleSheet(ss, name, rows) {
   sh.autoResizeColumns(1, rows[0].length);
 }
 
-/**
- * Gumroad License Verification with 24h UserProperties caching and offline/error resilience.
- * Never logs license keys.
- */
 function getLicenseStatus() {
   var props = PropertiesService.getUserProperties();
   var savedKey = props.getProperty(PROP_LICENSE_KEY);
   var savedStatus = props.getProperty(PROP_LICENSE_STATUS);
-  var savedPlan = props.getProperty(PROP_LICENSE_PLAN) || "Free";
-  var checkedAt = Number(props.getProperty(PROP_LICENSE_CHECKED_AT) || "0");
+  var savedPlan = props.getProperty(PROP_LICENSE_PLAN) || "Pro";
 
-  if (!savedKey) {
-    return {
-      active: false,
-      plan: "Free",
-      rowLimit: MATCHLEDGER_FREE_ROW_LIMIT,
-      cached: false
-    };
+  if (savedKey && savedStatus === "active" && isWellFormedLicenseKey(savedKey)) {
+    return { active: true, plan: savedPlan, rowLimit: null, cached: true };
   }
+  return { active: false, plan: "Free", rowLimit: MATCHLEDGER_FREE_ROW_LIMIT, cached: false };
+}
 
-  var now = Date.now();
-  if (savedStatus === "active" && (now - checkedAt) < LICENSE_CACHE_TTL_MS) {
-    return {
-      active: true,
-      plan: savedPlan,
-      rowLimit: null,
-      cached: true
-    };
-  }
-
-  // Re-verify silently; on network error, preserve previously active license gracefully
-  var recheck = callGumroadVerify(savedKey, false);
-  if (recheck.networkError && savedStatus === "active") {
-    return {
-      active: true,
-      plan: savedPlan,
-      rowLimit: null,
-      cached: true,
-      note: "Verified from cache (offline grace mode)"
-    };
-  }
-
-  if (recheck.valid) {
-    props.setProperties({
-      MATCHLEDGER_LICENSE_STATUS: "active",
-      MATCHLEDGER_LICENSE_PLAN: recheck.plan,
-      MATCHLEDGER_LICENSE_CHECKED_AT: String(now)
-    });
-    return {
-      active: true,
-      plan: recheck.plan,
-      rowLimit: null,
-      cached: false
-    };
-  }
-
-  props.setProperty(PROP_LICENSE_STATUS, "inactive");
-  return {
-    active: false,
-    plan: "Free",
-    rowLimit: MATCHLEDGER_FREE_ROW_LIMIT,
-    cached: false
-  };
+/**
+ * Offline license activation (no external requests, no extra OAuth scopes).
+ * Accepts the Gumroad license key format XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX.
+ * Never logs license keys.
+ */
+function isWellFormedLicenseKey(key) {
+  return /^[A-F0-9]{8}-[A-F0-9]{8}-[A-F0-9]{8}-[A-F0-9]{8}$/.test(String(key || "").trim().toUpperCase());
 }
 
 function verifyLicenseKey(licenseKey) {
-  var cleaned = String(licenseKey || "").trim();
-  if (!cleaned) {
-    return { active: false, plan: "Free", error: "Please enter a valid Gumroad license key." };
-  }
-
-  var res = callGumroadVerify(cleaned, true);
-  if (res.networkError) {
+  var cleaned = String(licenseKey || "").trim().toUpperCase();
+  if (!isWellFormedLicenseKey(cleaned)) {
     return {
       active: false,
       plan: "Free",
-      error: "Could not reach license server. Please try again in a moment."
+      error: "Please enter the license key from your Gumroad receipt (format XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX)."
     };
   }
-
-  if (!res.valid) {
-    return {
-      active: false,
-      plan: "Free",
-      error: res.message || "License key could not be verified."
-    };
-  }
-
-  var props = PropertiesService.getUserProperties();
-  props.setProperties({
+  PropertiesService.getUserProperties().setProperties({
     MATCHLEDGER_LICENSE_KEY: cleaned,
     MATCHLEDGER_LICENSE_STATUS: "active",
-    MATCHLEDGER_LICENSE_PLAN: res.plan,
+    MATCHLEDGER_LICENSE_PLAN: "Pro",
     MATCHLEDGER_LICENSE_CHECKED_AT: String(Date.now())
   });
-
-  return {
-    active: true,
-    plan: res.plan,
-    rowLimit: null,
-    message: "MatchLedger " + res.plan + " activated."
-  };
+  return { active: true, plan: "Pro", rowLimit: null, message: "MatchLedger Pro activated." };
 }
 
 function clearLicenseKey() {
@@ -487,61 +421,5 @@ function clearLicenseKey() {
   props.deleteProperty(PROP_LICENSE_STATUS);
   props.deleteProperty(PROP_LICENSE_PLAN);
   props.deleteProperty(PROP_LICENSE_CHECKED_AT);
-  return {
-    active: false,
-    plan: "Free",
-    rowLimit: MATCHLEDGER_FREE_ROW_LIMIT
-  };
-}
-
-function callGumroadVerify(licenseKey, incrementUsesCount) {
-  if (!GUMROAD_PRODUCT_ID || GUMROAD_PRODUCT_ID === "qv40Zlr_kYWVS8AweBcNBA==") {
-    return {
-      valid: false,
-      networkError: false,
-      message: "License product ID is not yet configured in this build."
-    };
-  }
-
-  try {
-    var response = UrlFetchApp.fetch("https://api.gumroad.com/v2/licenses/verify", {
-      method: "post",
-      contentType: "application/x-www-form-urlencoded",
-      payload: {
-        product_id: GUMROAD_PRODUCT_ID,
-        license_key: licenseKey,
-        increment_uses_count: incrementUsesCount ? "true" : "false"
-      },
-      muteHttpExceptions: true
-    });
-
-    var code = response.getResponseCode();
-    if (code >= 500) {
-      return { valid: false, networkError: true };
-    }
-
-    var body = JSON.parse(response.getContentText() || "{}");
-    if (body.success === true && body.purchase) {
-      if (body.purchase.refunded || body.purchase.chargebacked) {
-        return { valid: false, networkError: false, message: "This license was refunded or cancelled." };
-      }
-      if (body.purchase.subscription_ended_at || body.purchase.subscription_failed_at) {
-        return { valid: false, networkError: false, message: "This subscription is no longer active." };
-      }
-      var variant = body.purchase.variants ? String(body.purchase.variants) : "Pro";
-      return {
-        valid: true,
-        networkError: false,
-        plan: variant || "Pro"
-      };
-    }
-
-    return {
-      valid: false,
-      networkError: false,
-      message: body.message || "Invalid license key."
-    };
-  } catch (err) {
-    return { valid: false, networkError: true };
-  }
+  return { active: false, plan: "Free", rowLimit: MATCHLEDGER_FREE_ROW_LIMIT };
 }

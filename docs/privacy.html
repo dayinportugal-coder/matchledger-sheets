@@ -36,14 +36,13 @@
     <ul>
       <li><code>https://www.googleapis.com/auth/spreadsheets.currentonly</code> — Allows MatchLedger to read and write sheets <strong>only in the active spreadsheet where you invoke the add-on</strong>. MatchLedger cannot see or access any other files in your Google Drive™.</li>
       <li><code>https://www.googleapis.com/auth/script.container.ui</code> — Allows MatchLedger to display the native Google Sheets™ sidebar and menu items.</li>
-      <li><code>https://www.googleapis.com/auth/script.external_request</code> — Used <strong>exclusively</strong> when you enter a Gumroad license key in the License tab to verify Pro license validity against <code>https://api.gumroad.com/v2/licenses/verify</code>.</li>
     </ul>
 
     <h2>2. Data Processing &amp; Storage</h2>
     <ul>
       <li><strong>Spreadsheet Data:</strong> All reconciliation logic executes within Google Apps Script on Google's infrastructure. Zero rows, amounts, dates, or vendor names are ever sent to external servers.</li>
       <li><strong>Vendor Alias Rules:</strong> Stored directly inside your spreadsheet in a hidden tab named <code>_MatchLedger_Rules</code>.</li>
-      <li><strong>License Status:</strong> If you activate a Pro license, your license key and cached verification status (24-hour TTL) are stored in your private Google Apps Script <code>UserProperties</code>. Only the license key and product ID are sent to Gumroad's verification API.</li>
+      <li><strong>License Status:</strong> If you activate a Pro license, your license key, plan, status and activation time are stored in your private Google Apps Script <code>UserProperties</code>. The key is checked inside the add-on and is not sent to any external server.</li>
     </ul>
 
     <h2>3. Google API Services User Data Policy</h2>

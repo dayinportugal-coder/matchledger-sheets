@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fix Google Sheets Bank Reconciliation &amp; VLOOKUP Errors</title>
+  <meta name="description" content="Troubleshoot date, decimal, fee tolerance, and duplicate mismatch errors in Google Sheets bank reconciliation vs VLOOKUP and XLOOKUP." />
+  <link rel="canonical" href="https://dayinportugal-coder.github.io/matchledger-sheets/google-sheets-bank-reconciliation-errors.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Fix Google Sheets Bank Reconciliation &amp; VLOOKUP Errors" />
+  <meta property="og:description" content="Why VLOOKUP and XLOOKUP break on European decimals, date lags, processor fees, and recurring amounts — and how to fix every mismatch cleanly." />
+  <meta property="og:url" content="https://dayinportugal-coder.github.io/matchledger-sheets/google-sheets-bank-reconciliation-errors.html" />
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Fixing Bank Reconciliation Errors in Google Sheets vs VLOOKUP","description":"How to troubleshoot and fix date lag, EU/US decimal, fee difference, and duplicate mismatch errors when reconciling bank statements in Google Sheets.","datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Person","name":"Pedro Carvalho"},"publisher":{"@type":"Organization","name":"Day in Portugal"},"mainEntityOfPage":"https://dayinportugal-coder.github.io/matchledger-sheets/google-sheets-bank-reconciliation-errors.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does VLOOKUP or XLOOKUP fail on bank statement CSV imports in Google Sheets?","acceptedAnswer":{"@type":"Answer","text":"VLOOKUP and XLOOKUP require exact equality. Bank CSVs routinely mix European comma decimals (1.234,56 €) with US dot decimals, include trailing spaces or currency symbols, arrive 2–5 days after the invoice date, or settle slightly lower after processor fees."}},{"@type":"Question","name":"How do I stop VLOOKUP from matching the same €500 invoice twice?","acceptedAnswer":{"@type":"Answer","text":"Standard VLOOKUP always returns the first matching row, which silently double-matches recurring monthly retainers of the same amount. A stateful reconciliation engine removes matched invoices from the pool and flags suspect duplicates within ±1 day."}},{"@type":"Question","name":"How do I fix DD/MM/YYYY vs MM/DD/YYYY date mismatches in Google Sheets?","acceptedAnswer":{"@type":"Answer","text":"Mismatching spreadsheet locale settings turns dates like 04/05/2026 into text strings or flips day and month. MatchLedger parses DD/MM/YYYY, MM/DD/YYYY, and ISO dates natively inside its matching engine without forcing locale rewrites."}},{"@type":"Question","name":"Can Google Sheets flag duplicate bank rows or duplicate invoices automatically?","acceptedAnswer":{"@type":"Answer","text":"Yes. MatchLedger's Pass 5 checks both sheets for pairs with the same amount, within ±1 day, and at least 70% description similarity, listing them in MatchLedger_Unmatched for review."}}]}]}</script>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">M</span>
+        <span>MatchLedger</span>
+      </a>
+      <nav>
+        <a href="index.html">Overview</a>
+        <a href="docs.html">Documentation</a>
+        <a href="reconcile-bank-statements-google-sheets.html" class="active">Guides</a>
+        <a href="google-sheets-bank-reconciliation.html">Comparison</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <p class="muted" style="font-size:13px; margin-bottom:14px;"><a href="https://dayinportugal-coder.github.io/">B2B App Hub</a> / <a href="index.html">MatchLedger</a> / Fix Bank Reconciliation Errors</p>
+    <span class="badge">Troubleshooting &amp; Comparison</span>
+    <h1>Fixing Bank Reconciliation Errors in Google Sheets (vs. VLOOKUP &amp; XLOOKUP)</h1>
+    <p class="lead">If your reconciliation sheet is full of <code>#N/A</code> errors or suspicious double matches, the problem is rarely your accounting — it is that <code>VLOOKUP</code> and <code>XLOOKUP</code> were never built for messy bank CSVs, European number formats, or payment fees.</p>
+
+    <h2>The 5 most common Google Sheets reconciliation errors (and fixes)</h2>
+    <table>
+      <thead>
+        <tr><th>Error Pattern</th><th>Why VLOOKUP / XLOOKUP Breaks</th><th>Clean Fix</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. EU vs. US decimal &amp; currency strings</strong></td>
+          <td><code>1.234,56 €</code> pasted into a US-locale sheet becomes plain text, so it never equals numeric <code>1234.56</code>.</td>
+          <td>Normalize numbers before matching — or use MatchLedger, which parses <code>1.234,56 €</code> and <code>$1,234.56</code> automatically.</td>
+        </tr>
+        <tr>
+          <td><strong>2. Date format &amp; settlement lag</strong></td>
+          <td><code>DD/MM/YYYY</code> bank exports clash with <code>MM/DD/YYYY</code> invoice tabs, and bank settlement lags 2–5 days behind invoice dates.</td>
+          <td>Match across a configurable date window (default ±5 days) with native DD/MM/YYYY, MM/DD/YYYY, and ISO parsing.</td>
+        </tr>
+        <tr>
+          <td><strong>3. Fee differences (Stripe / PayPal / wires)</strong></td>
+          <td>Exact amount lookup returns <code>#N/A</code> whenever a €500 invoice settles at €485.25 after processor fees.</td>
+          <td>Enable a flat or percentage fee tolerance pass that pairs the transaction and logs the exact fee difference separately.</td>
+        </tr>
+        <tr>
+          <td><strong>4. Recurring identical amounts</strong></td>
+          <td><code>VLOOKUP</code> always grabs the first €250 row, silently double-matching two separate clients or two months' retainers to the same invoice.</td>
+          <td>Use one-to-one pool consumption paired with counterparty similarity and Pass 5 suspect duplicate detection (same amount, ±1 day, ≥70% text similarity).</td>
+        </tr>
+        <tr>
+          <td><strong>5. Split or batch payments</strong></td>
+          <td>No single-cell lookup formula can find which 3 invoices sum to one €3,420 bank deposit.</td>
+          <td>Run subset-sum matching (<code>SPLIT_BANK</code> / <code>SPLIT_INVOICE</code>) for 2–4 partial transfers or batch payouts.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Manual Formula Approach vs. MatchLedger Add-on</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>VLOOKUP / XLOOKUP Sheets</h3>
+        <ul>
+          <li>Requires helper columns for <code>SUBSTITUTE</code>, <code>TRIM</code>, and <code>VALUE</code>.</li>
+          <li>Breaks silently on duplicate monthly amounts.</li>
+          <li>Cannot detect fee deductions or split/batch transfers.</li>
+          <li>No audit history when someone overwrites a formula.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>MatchLedger for Google Sheets™</h3>
+        <ul>
+          <li>Native EU &amp; US currency and date parsing out of the box.</li>
+          <li>5-pass engine: Exact, Fee Tolerance, Fuzzy + Aliases, Split/Batch, and Suspect Duplicates.</li>
+          <li>Generates clean <code>MatchLedger_Matched</code>, <code>MatchLedger_Unmatched</code>, and append-only <code>MatchLedger_Audit</code> tabs.</li>
+          <li>Runs inside your spreadsheet via <code>spreadsheets.currentonly</code>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Quick troubleshooting checklist before re-running</h2>
+    <ol>
+      <li><strong>Check sign conventions:</strong> Confirm whether outflows use negative signs (<code>-150.00</code>) consistently or live in separate Debit/Credit columns before selecting your Amount column.</li>
+      <li><strong>Save recurring vendor aliases:</strong> If bank descriptions show truncated merchant codes (such as <code>AMZN MKTP LU</code>), add them once in the sidebar's <strong>Rules</strong> tab so future months match at high confidence automatically.</li>
+      <li><strong>Inspect nearest candidate hints:</strong> Open <code>MatchLedger_Unmatched</code> after a run — unmatched invoices include nearest candidate hints so you can spot typos or wider date lags in seconds.</li>
+    </ol>
+
+    <p>Looking for the full end-to-end setup walkthrough? Read <a href="reconcile-bank-statements-google-sheets.html">how to reconcile bank statements in Google Sheets automatically</a>.</p>
+
+    <h2>Frequently Asked Questions</h2>
+    <h3>Why does VLOOKUP return #N/A even when the amount is visibly the same?</h3>
+    <p>Usually one tab stored the amount as text (for example <code>1.234,56 €</code> in a US-locale sheet) or includes a non-breaking space or currency symbol. MatchLedger parses both EU and US strings directly.</p>
+
+    <h3>How do I avoid double-matching identical monthly retainer amounts?</h3>
+    <p>Unlike <code>VLOOKUP</code>, which always returns the first matching row, MatchLedger consumes each matched row once, scores counterparty similarity, and flags suspect duplicates within ±1 day.</p>
+
+    <h3>What if my bank export uses DD/MM/YYYY and my invoices use YYYY-MM-DD?</h3>
+    <p>MatchLedger parses <code>DD/MM/YYYY</code>, <code>MM/DD/YYYY</code>, and ISO dates natively without requiring you to reformat your spreadsheet locale.</p>
+
+    <h3>How does MatchLedger keep track of what changed between reconciliation runs?</h3>
+    <p>Every run appends a timestamped summary (UTC timestamp, source tabs, rules used, matched counts, and total reconciled value) to the append-only <code>MatchLedger_Audit</code> tab.</p>
+
+    <div class="callout" style="margin-top:28px;">
+      <strong>Test it on sample European B2B data in 30 seconds</strong>
+      <p style="margin-top:6px;">Open the sidebar and click <strong>Load sample data</strong> — Free for up to 50 bank rows per run (€0).</p>
+      <div class="actions" style="margin-top:12px;">
+        <a class="btn btn-primary" href="docs.html">Read Setup Docs</a>
+        <a class="btn btn-secondary" href="reconcile-bank-statements-google-sheets.html">Reconciliation Guide</a>
+        <a class="btn btn-secondary" href="index.html">MatchLedger Overview</a>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <div class="footer-wrap">
+      <div>© 2026 Pedro Carvalho · Support: <a href="mailto:dayinportugal@gmail.com" style="margin-left:0;">dayinportugal@gmail.com</a></div>
+      <div>
+        <a href="docs.html">Docs</a>
+        <a href="reconcile-bank-statements-google-sheets.html">Reconciliation Guide</a>
+        <a href="google-sheets-bank-reconciliation-errors.html">Fix Errors</a>
+        <a href="google-sheets-bank-reconciliation.html">Comparison</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="support.html">Support</a>
+        <a href="https://dayinportugal-coder.github.io/">All B2B Apps</a>
+      </div>
+    </div>
+    <p class="muted" style="font-size:12px">More B2B apps by Pedro Carvalho: <a href="https://dayinportugal-coder.github.io/">App Hub</a> · <a href="https://dayinportugal-coder.github.io/clearsubitems-docs/">ClearSubitems</a> · <a href="https://dayinportugal-coder.github.io/clearsignoff-docs/">ClearSignOff</a></p>
+    <p class="muted" style="font-size:12px">Google Sheets™ and Google Workspace™ are trademarks of Google LLC.</p>
+  </footer>
+</body>
+</html>

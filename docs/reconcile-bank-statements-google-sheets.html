@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reconcile Bank Statements in Google Sheets Automatically</title>
+  <meta name="description" content="Reconcile bank statements against invoices in Google Sheets automatically — handling EU/US formats, payment fees, split payouts, and duplicates." />
+  <link rel="canonical" href="https://dayinportugal-coder.github.io/matchledger-sheets/reconcile-bank-statements-google-sheets.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Reconcile Bank Statements in Google Sheets Automatically" />
+  <meta property="og:description" content="Step-by-step guide to automated bank-to-invoice reconciliation in Google Sheets with a 5-pass matching engine and audit-ready output tabs." />
+  <meta property="og:url" content="https://dayinportugal-coder.github.io/matchledger-sheets/reconcile-bank-statements-google-sheets.html" />
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"How to Reconcile Bank Statements in Google Sheets Automatically","description":"Step-by-step guide to reconciling bank statements against invoices in Google Sheets using a 5-pass matching engine with EU/US format parsing.","datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Person","name":"Pedro Carvalho"},"publisher":{"@type":"Organization","name":"Day in Portugal"},"mainEntityOfPage":"https://dayinportugal-coder.github.io/matchledger-sheets/reconcile-bank-statements-google-sheets.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can you reconcile bank statements in Google Sheets without writing complex formulas?","acceptedAnswer":{"@type":"Answer","text":"Yes. With the MatchLedger Google Sheets add-on, you open the Reconciliation Sidebar, confirm the auto-detected Date, Amount, Description, and Reference columns on your Bank Statement and Invoices tabs, and run a 5-pass match in one click."}},{"@type":"Question","name":"How does MatchLedger handle Stripe, PayPal, or wire transfer fee deductions?","acceptedAnswer":{"@type":"Answer","text":"Pass 2 (FEE_TOLERANCE / ALIAS) matches bank payouts whose net settled amount is lower than the invoice amount within your configured flat or percentage tolerance, and writes the exact fee difference to the MatchLedger_Matched tab."}},{"@type":"Question","name":"Does MatchLedger handle split or batch bank payments?","acceptedAnswer":{"@type":"Answer","text":"Yes. Pass 4 (SPLIT_BANK / SPLIT_INVOICE) detects 2 to 4 partial bank transfers summing to 1 invoice, or 1 consolidated bank payout covering 2 to 4 invoices."}},{"@type":"Question","name":"Does my bank statement data leave Google Sheets?","acceptedAnswer":{"@type":"Answer","text":"No. MatchLedger uses Google's minimal spreadsheets.currentonly scope so your bank rows and invoices stay 100% inside your Google Spreadsheet."}}]}]}</script>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">M</span>
+        <span>MatchLedger</span>
+      </a>
+      <nav>
+        <a href="index.html">Overview</a>
+        <a href="docs.html">Documentation</a>
+        <a href="reconcile-bank-statements-google-sheets.html" class="active">Guides</a>
+        <a href="google-sheets-bank-reconciliation.html">Comparison</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <p class="muted" style="font-size:13px; margin-bottom:14px;"><a href="https://dayinportugal-coder.github.io/">B2B App Hub</a> / <a href="index.html">MatchLedger</a> / Reconcile Bank Statements in Google Sheets</p>
+    <span class="badge">Finance &amp; Bookkeeping Guide</span>
+    <h1>How to Reconcile Bank Statements in Google Sheets Automatically</h1>
+    <p class="lead">Month-end bank reconciliation in Google Sheets usually turns into an afternoon of <code>VLOOKUP</code> hacks, broken European decimals, and hunting down why a €1,000 invoice landed in the bank as €970.70 after payment processor fees. Here is how to run it automatically inside the spreadsheet you already use.</p>
+
+    <h2>Why manual spreadsheet reconciliation eats hours every month</h2>
+    <p>Exporting a CSV from your business bank and pasting it next to your invoice ledger looks simple until real-world payment behavior gets in the way:</p>
+    <ul>
+      <li><strong>Settlement date lags:</strong> An invoice issued on the 28th clears the bank on the 2nd of the next month. Exact date joins miss it completely.</li>
+      <li><strong>Payment processor &amp; wire fees:</strong> Stripe, PayPal, and international SEPA/SWIFT transfers shave off flat or percentage fees, so the bank amount never equals the invoice total.</li>
+      <li><strong>Abbreviated bank descriptions:</strong> Your invoice says <code>Amazon Web Services</code> while the bank line reads <code>AMZN MKTP LU</code>.</li>
+      <li><strong>Partial &amp; batch payouts:</strong> One client pays a €4,500 invoice in two bank transfers, or pays three small invoices in a single consolidated wire.</li>
+    </ul>
+
+    <h2>Step-by-step: Automated 5-pass bank reconciliation in Google Sheets</h2>
+    <p>Using <a href="index.html">MatchLedger for Google Sheets™</a>, you can reconcile both tabs without exporting financial data to an external app:</p>
+    <ol>
+      <li><strong>Prepare your two tabs:</strong> Put your bank statement export in one tab and your issued or vendor invoices in a second tab. Mixed European and US formats — such as <code>1.234,56 €</code>, <code>$1,234.56</code>, <code>DD/MM/YYYY</code>, <code>MM/DD/YYYY</code>, and ISO dates — are parsed automatically.</li>
+      <li><strong>Open the sidebar:</strong> Go to <strong>Extensions &rarr; MatchLedger &rarr; Open Reconciliation Sidebar</strong>. (Want to test first? Click <strong>Load sample data</strong> at the bottom of the sidebar to generate realistic European B2B sample tabs in one click.)</li>
+      <li><strong>Confirm columns &amp; tolerances:</strong> Check the auto-detected Date, Amount, Description, and Reference columns, set your date window (default ±5 days), and configure a flat or percentage fee tolerance if you accept Stripe, PayPal, or wire payouts.</li>
+      <li><strong>Add vendor aliases for recurring bank codes:</strong> Open the <strong>Rules</strong> tab in the sidebar to map abbreviated bank strings (like <code>AMZN MKTP LU</code>) to clean counterparty names. Rules stay privately in a hidden <code>_MatchLedger_Rules</code> tab inside your workbook.</li>
+      <li><strong>Click Run reconciliation:</strong> MatchLedger executes five sequential passes and writes three audit-ready tabs.</li>
+    </ol>
+
+    <h2>What the 5-pass matching engine catches</h2>
+    <table>
+      <thead>
+        <tr><th>Pass</th><th>Match Type</th><th>What it resolves</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td><code>EXACT</code> / <code>EXACT_REF</code></td><td>Identical amounts within your date window (default ±5 days), prioritizing matching invoice reference numbers.</td></tr>
+        <tr><td>2</td><td><code>FEE_TOLERANCE</code> / <code>ALIAS</code></td><td>Bank payouts reduced by Stripe, PayPal, or wire fees within your tolerance, recording the exact fee difference.</td></tr>
+        <tr><td>3</td><td><code>FUZZY</code></td><td>Normalized Levenshtein + token-overlap scoring (0–100%) combined with your vendor aliases over a wider date window.</td></tr>
+        <tr><td>4</td><td><code>SPLIT_BANK</code> / <code>SPLIT_INVOICE</code></td><td>2–4 partial bank transfers summing to 1 invoice, or 1 consolidated bank payout covering 2–4 invoices.</td></tr>
+        <tr><td>5</td><td>Suspect Duplicates</td><td>Flags pairs of rows with the same amount, within ±1 day, and ≥70% description similarity inside either tab.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Reviewing the three generated output tabs</h2>
+    <ul>
+      <li><code>MatchLedger_Matched</code>: Row references, match type, confidence %, bank amount, invoice amount, fee/difference, date lag, and counterparty.</li>
+      <li><code>MatchLedger_Unmatched</code>: Open bank lines, open invoices with nearest candidate hints, and flagged suspect duplicates for fast human review.</li>
+      <li><code>MatchLedger_Audit</code>: Append-only run log with UTC timestamp, source sheets, rules applied, matched counts, and total reconciled value.</li>
+    </ul>
+
+    <div class="callout">
+      <strong>Still hitting formula mismatches?</strong> Read our troubleshooting breakdown on <a href="google-sheets-bank-reconciliation-errors.html">fixing date, decimal, fee, and duplicate reconciliation errors in Google Sheets</a>.
+    </div>
+
+    <h2>Frequently Asked Questions</h2>
+    <h3>Can I try MatchLedger on real spreadsheets at €0 cost?</h3>
+    <p>Yes. The Free plan includes all 5 matching passes, duplicate detection, vendor aliases, the append-only audit log, and 1-click sample data for up to 50 bank rows per run.</p>
+
+    <h3>How does MatchLedger handle European number and date formats?</h3>
+    <p>It parses <code>1.234,56 €</code>, <code>$1,234.56</code>, <code>DD/MM/YYYY</code>, <code>MM/DD/YYYY</code>, and ISO dates natively without requiring <code>SUBSTITUTE</code> or <code>DATEVALUE</code> helper columns.</p>
+
+    <h3>Does my bank statement data leave Google Sheets?</h3>
+    <p>No. MatchLedger requests only Google's minimal <code>spreadsheets.currentonly</code> scope, so your financial data stays inside your own Google Spreadsheet.</p>
+
+    <h3>What if a client pays one invoice in two separate bank transfers?</h3>
+    <p>Pass 4 (<code>SPLIT_BANK</code> / <code>SPLIT_INVOICE</code>) detects 2–4 partial transfers summing to one invoice as well as single batch payouts covering 2–4 invoices.</p>
+
+    <div class="callout" style="margin-top:28px;">
+      <strong>Ready to run your next month-end close in minutes?</strong>
+      <p style="margin-top:6px;">Read the full setup documentation or compare MatchLedger against manual VLOOKUP workflows.</p>
+      <div class="actions" style="margin-top:12px;">
+        <a class="btn btn-primary" href="docs.html">Read Documentation</a>
+        <a class="btn btn-secondary" href="google-sheets-bank-reconciliation.html">See VLOOKUP Comparison</a>
+        <a class="btn btn-secondary" href="index.html">MatchLedger Overview</a>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <div class="footer-wrap">
+      <div>© 2026 Pedro Carvalho · Support: <a href="mailto:dayinportugal@gmail.com" style="margin-left:0;">dayinportugal@gmail.com</a></div>
+      <div>
+        <a href="docs.html">Docs</a>
+        <a href="reconcile-bank-statements-google-sheets.html">Reconciliation Guide</a>
+        <a href="google-sheets-bank-reconciliation-errors.html">Fix Errors</a>
+        <a href="google-sheets-bank-reconciliation.html">Comparison</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="support.html">Support</a>
+        <a href="https://dayinportugal-coder.github.io/">All B2B Apps</a>
+      </div>
+    </div>
+    <p class="muted" style="font-size:12px">More B2B apps by Pedro Carvalho: <a href="https://dayinportugal-coder.github.io/">App Hub</a> · <a href="https://dayinportugal-coder.github.io/clearsubitems-docs/">ClearSubitems</a> · <a href="https://dayinportugal-coder.github.io/clearsignoff-docs/">ClearSignOff</a></p>
+    <p class="muted" style="font-size:12px">Google Sheets™ and Google Workspace™ are trademarks of Google LLC.</p>
+  </footer>
+</body>
+</html>

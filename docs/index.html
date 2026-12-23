@@ -4,8 +4,15 @@
   <meta name="google-site-verification" content="v2spxX30j-b6AgqfJEBOlAKYv5u5RGlog5oxNXusThg" />
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bank & Invoice Reconciliation — MatchLedger for Google Sheets™</title>
+  <title>MatchLedger — Bank Reconciliation for Google Sheets™</title>
+  <meta name="description" content="Reconcile bank statements and invoices inside Google Sheets™. Handles EU/US formats, payment fees, fuzzy vendor names, split payouts, and duplicates." />
+  <link rel="canonical" href="https://dayinportugal-coder.github.io/matchledger-sheets/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="MatchLedger — Bank Reconciliation for Google Sheets™" />
+  <meta property="og:description" content="5-pass bank statement and invoice reconciliation add-on for Google Sheets with EU/US format parsing, fee tolerance, and zero data exfiltration." />
+  <meta property="og:url" content="https://dayinportugal-coder.github.io/matchledger-sheets/" />
   <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"MatchLedger for Google Sheets","applicationCategory":"FinanceApplication","operatingSystem":"Web (Google Sheets)","description":"5-pass bank statement and invoice reconciliation add-on for Google Sheets with EU/US currency parsing, fee tolerance, fuzzy vendor aliases, split payment detection, and audit-ready output tabs.","url":"https://dayinportugal-coder.github.io/matchledger-sheets/","author":{"@type":"Person","name":"Pedro Carvalho"},"publisher":{"@type":"Organization","name":"Day in Portugal"},"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR","description":"Free up to 50 bank rows per run; MatchLedger Pro for unlimited rows."}}</script>
 </head>
 <body>
   <header>
@@ -17,9 +24,9 @@
       <nav>
         <a href="index.html" class="active">Overview</a>
         <a href="docs.html">Documentation</a>
+        <a href="reconcile-bank-statements-google-sheets.html">Guides</a>
         <a href="google-sheets-bank-reconciliation.html">Comparison</a>
         <a href="privacy.html">Privacy</a>
-        <a href="terms.html">Terms</a>
         <a href="support.html">Support</a>
       </nav>
     </div>
@@ -34,6 +41,7 @@
       </p>
       <div class="actions">
         <a class="btn btn-primary" href="docs.html">Read Documentation</a>
+        <a class="btn btn-secondary" href="reconcile-bank-statements-google-sheets.html">Reconciliation Guide</a>
         <a class="btn btn-secondary" href="privacy.html">Privacy &amp; Security</a>
       </div>
     </section>
@@ -65,7 +73,7 @@
       </thead>
       <tbody>
         <tr>
-          <td><strong>Free</strong></td>
+          <td><strong>Free (€0)</strong></td>
           <td>All 5 matching passes, duplicate detection, vendor aliases, audit log, 1-click sample data</td>
           <td>Up to 50 bank rows</td>
         </tr>
@@ -77,26 +85,43 @@
       </tbody>
     </table>
 
-  
     <section style="margin-top:32px; padding-top:20px; border-top:1px solid var(--border);">
-      <h2>Bank Reconciliation Guide</h2>
-      <ul>
-        <li><a href="google-sheets-bank-reconciliation.html">Google Sheets™ Bank Reconciliation Add-on: Reconcile Bank Statements &amp; Invoices Without VLOOKUP</a></li>
+      <h2>Practical Guides &amp; Resources</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Reconcile Bank Statements Automatically</h3>
+          <p>Step-by-step walkthrough of the 5-pass matching engine, fee tolerances, vendor aliases, and audit output tabs.</p>
+          <p style="margin-bottom:0;"><a href="reconcile-bank-statements-google-sheets.html">Read guide &rarr;</a></p>
+        </div>
+        <div class="card">
+          <h3>Fix Reconciliation &amp; VLOOKUP Errors</h3>
+          <p>Troubleshoot EU/US decimals, date lags, processor fee mismatches, recurring duplicates, and split payouts.</p>
+          <p style="margin-bottom:0;"><a href="google-sheets-bank-reconciliation-errors.html">Read guide &rarr;</a></p>
+        </div>
+      </div>
+      <ul style="margin-top:16px;">
+        <li><a href="google-sheets-bank-reconciliation.html">Google Sheets™ Bank Reconciliation Add-on: MatchLedger vs. Manual VLOOKUP</a></li>
+        <li><a href="docs.html">Documentation &amp; 1-Click Sample Data Guide</a></li>
+        <li><a href="https://dayinportugal-coder.github.io/">Pedro Carvalho B2B App Hub</a> &mdash; Explore all Google Sheets, monday.com, and Atlassian apps.</li>
       </ul>
     </section>
   </main>
   <footer>
     <div class="footer-wrap">
-      <div>© 2026 Pedro Carvalho Apps · Support: <a href="mailto:dayinportugal@gmail.com" style="margin-left:0;">dayinportugal@gmail.com</a></div>
+      <div>© 2026 Pedro Carvalho · Support: <a href="mailto:dayinportugal@gmail.com" style="margin-left:0;">dayinportugal@gmail.com</a></div>
       <div>
         <a href="docs.html">Docs</a>
+        <a href="reconcile-bank-statements-google-sheets.html">Reconciliation Guide</a>
+        <a href="google-sheets-bank-reconciliation-errors.html">Fix Errors</a>
         <a href="google-sheets-bank-reconciliation.html">Comparison</a>
         <a href="privacy.html">Privacy Policy</a>
         <a href="terms.html">Terms of Service</a>
         <a href="support.html">Support</a>
+        <a href="https://dayinportugal-coder.github.io/">All B2B Apps</a>
       </div>
     </div>
+    <p class="muted" style="font-size:12px">More B2B apps by Pedro Carvalho: <a href="https://dayinportugal-coder.github.io/">App Hub</a> · <a href="https://dayinportugal-coder.github.io/clearsubitems-docs/">ClearSubitems</a> · <a href="https://dayinportugal-coder.github.io/clearsignoff-docs/">ClearSignOff</a></p>
     <p class="muted" style="font-size:12px">Google Sheets™ and Google Workspace™ are trademarks of Google LLC.</p>
-</footer>
+  </footer>
 </body>
 </html>

@@ -88,6 +88,18 @@
     </table>
 
     <section style="margin-top:32px; padding-top:20px; border-top:1px solid var(--border);">
+      <h2>Google API Usage &amp; Compliance</h2>
+      <p>
+        MatchLedger is a deterministic financial reconciliation add-on for Google Sheets™. Its sole purpose is to match numeric and text transaction rows between a bank statement sheet and an invoice or ledger sheet inside the user's currently open spreadsheet, and to write structured reconciliation tabs (<code>MatchLedger_Matched</code>, <code>MatchLedger_Unmatched</code>, and <code>MatchLedger_Audit</code>) within that same file.
+      </p>
+      <ul>
+        <li><strong>Minimal OAuth Scopes:</strong> MatchLedger requests only <code>https://www.googleapis.com/auth/spreadsheets.currentonly</code> (to read and write only the active spreadsheet) and <code>https://www.googleapis.com/auth/script.container.ui</code> (to display the add-on sidebar and menu inside Google Sheets™).</li>
+        <li><strong>Local Processing Only:</strong> MatchLedger does not transmit spreadsheet contents to external servers, does not sell or share Google user data, and does not use Google APIs for advertising or AI model training.</li>
+        <li><strong>Strict Policy &amp; Safety Compliance:</strong> MatchLedger operates exclusively on structured accounting spreadsheet cells. It contains no media or image-generation features and never uses Google APIs to generate, edit, or distribute images of any kind, including AI-generated non-consensual intimate imagery (NCII). MatchLedger's use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements, and the <a href="https://developers.google.com/terms">Google APIs Terms of Service</a>.</li>
+      </ul>
+    </section>
+
+    <section style="margin-top:32px; padding-top:20px; border-top:1px solid var(--border);">
       <h2>Practical Guides &amp; Resources</h2>
       <div class="grid">
         <div class="card">

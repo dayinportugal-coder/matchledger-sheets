@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MatchLedger vs Manual Google Sheets™ Reconciliation</title>
+  <meta name="description" content="Honest comparison of manual VLOOKUP/XLOOKUP bank reconciliation in Google Sheets™ vs MatchLedger's 5-pass tolerance matching and audit trail." />
+  <link rel="canonical" href="https://dayinportugal-coder.github.io/matchledger-sheets/matchledger-vs-manual-bank-reconciliation.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Pedro Carvalho" />
+  <meta name="theme-color" content="#188038" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="MatchLedger for Google Sheets™" />
+  <meta property="og:title" content="MatchLedger vs Manual Google Sheets™ Reconciliation" />
+  <meta property="og:description" content="Honest comparison of manual VLOOKUP/XLOOKUP bank reconciliation in Google Sheets™ vs MatchLedger's 5-pass tolerance matching and audit trail." />
+  <meta property="og:url" content="https://dayinportugal-coder.github.io/matchledger-sheets/matchledger-vs-manual-bank-reconciliation.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:creator" content="@_peterk" />
+  <meta name="twitter:title" content="MatchLedger vs Manual Google Sheets™ Reconciliation" />
+  <meta name="twitter:description" content="Honest comparison of manual VLOOKUP/XLOOKUP bank reconciliation in Google Sheets™ vs MatchLedger's 5-pass tolerance matching and audit trail." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%23188038%27/%3E%3Ctext%20x%3D%2732%27%20y%3D%2742%27%20font-family%3D%27system-ui%2Csans-serif%27%20font-size%3D%2726%27%20font-weight%3D%27700%27%20fill%3D%27%23ffffff%27%20text-anchor%3D%27middle%27%3EML%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"MatchLedger vs Manual VLOOKUP/XLOOKUP Bank Reconciliation in Google Sheets™","description":"Honest comparison of manual VLOOKUP/XLOOKUP bank reconciliation in Google Sheets™ vs MatchLedger's 5-pass tolerance matching and audit trail.","datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Person","name":"Pedro Carvalho"},"publisher":{"@type":"Organization","name":"Day in Portugal"},"mainEntityOfPage":"https://dayinportugal-coder.github.io/matchledger-sheets/matchledger-vs-manual-bank-reconciliation.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"When is manual VLOOKUP or XLOOKUP reconciliation still good enough?","acceptedAnswer":{"@type":"Answer","text":"Manual formulas work fine if you reconcile fewer than 25 bank rows a month, every transfer arrives with an exact invoice reference, there are no payment processor fees, and you have no recurring identical amounts."}},{"@type":"Question","name":"Why does VLOOKUP fail on recurring monthly subscriptions of the same euro amount?","acceptedAnswer":{"@type":"Answer","text":"VLOOKUP and XLOOKUP always return the first matching row they find. If two customers pay €49,00 in the same week, a lookup by amount silently links both bank deposits to the same invoice while leaving the second invoice looking unpaid."}},{"@type":"Question","name":"How does MatchLedger handle date lags between invoice date and bank settlement?","acceptedAnswer":{"@type":"Answer","text":"MatchLedger applies a configurable date window (for example, ±5 or ±14 days) combined with exact reference, amount/fee tolerance, fuzzy vendor similarity, and many-to-one split payment passes."}},{"@type":"Question","name":"What are the honest limitations of MatchLedger?","acceptedAnswer":{"@type":"Answer","text":"MatchLedger runs inside Google Sheets™ via Google Apps Script. It is built for clean spreadsheet reconciliation rather than multi-entity ERP general ledger posting or live Open Banking bank feeds. The Free tier covers up to 50 bank rows per run; larger sheets require MatchLedger Pro (€12/mo or €99/yr)."}},{"@type":"Question","name":"Can I test MatchLedger on my own spreadsheet without paying?","acceptedAnswer":{"@type":"Answer","text":"Yes. The Free plan is €0 with all 5 matching passes, duplicate detection, vendor aliases, and audit output tabs enabled for up to 50 bank rows per run."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pedro Carvalho Apps","item":"https://dayinportugal-coder.github.io/"},{"@type":"ListItem","position":2,"name":"MatchLedger","item":"https://dayinportugal-coder.github.io/matchledger-sheets/"},{"@type":"ListItem","position":3,"name":"MatchLedger vs Manual Reconciliation","item":"https://dayinportugal-coder.github.io/matchledger-sheets/matchledger-vs-manual-bank-reconciliation.html"}]}]}</script>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">M</span>
+        <span>MatchLedger</span>
+      </a>
+      <nav>
+        <a href="index.html">Overview</a>
+        <a href="docs.html">Documentation</a>
+        <a href="reconcile-bank-statements-google-sheets.html" class="active">Guides</a>
+        <a href="google-sheets-bank-reconciliation.html">Comparison</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <p class="muted" style="font-size:13px;"><a href="https://dayinportugal-coder.github.io/">App Hub</a> / <a href="index.html">MatchLedger</a> / MatchLedger vs Manual Reconciliation</p>
+    <span class="badge">Honest Tool Comparison</span>
+    <h1>MatchLedger vs Manual VLOOKUP/XLOOKUP Bank Reconciliation in Google Sheets™</h1>
+    <p class="lead">If you reconcile fewer than 25 clean SEPA transfers a month with exact invoice numbers and zero processor fees, manual <code>XLOOKUP</code> formulas in Google Sheets™ are enough. Once you deal with Stripe or PayPal fee deductions, date lags, split payments, European comma decimals, or recurring identical euro amounts, manual formulas silently mismatch rows—and a 5-pass engine like MatchLedger cuts a 3-hour month-end close down to minutes.</p>
+
+    <h2>Side-by-side comparison</h2>
+    <table>
+      <thead>
+        <tr><th>Criterion</th><th>Manual VLOOKUP / XLOOKUP</th><th>MatchLedger (Google Sheets™ Add-on)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Monthly time (200 bank rows)</strong></td><td>2 to 4 hours (cleanup + manual exception hunting)</td><td>Under 5 minutes (1-click 5-pass run + exception review)</td></tr>
+        <tr><td><strong>Exact reference matching</strong></td><td>Works if text strings match character-for-character</td><td>Pass 1: normalizes whitespace, case, and invoice references</td></tr>
+        <tr><td><strong>Payment processor fees (Stripe/PayPal)</strong></td><td>Fails—net deposit (€485,25) never equals gross invoice (€500,00)</td><td>Configurable % or flat € fee tolerance logs exact fee variance</td></tr>
+        <tr><td><strong>Settlement date windows</strong></td><td>Requires complex helper columns or array formulas</td><td>Configurable date window (e.g., ±7 days) built in</td></tr>
+        <tr><td><strong>Partial &amp; batch payouts</strong></td><td>Manual highlighting and calculator work</td><td>Split/batch payment pass groups multiple rows cleanly</td></tr>
+        <tr><td><strong>EU &amp; US format parsing</strong></td><td>Breaks when bank CSV exports <code>1.250,00 €</code> as text</td><td>Parses EU and US currency/date formats natively</td></tr>
+        <tr><td><strong>Recurring duplicate amounts</strong></td><td>Silent error: always matches first row twice</td><td>Isolates duplicates &amp; ambiguous candidates for human review</td></tr>
+        <tr><td><strong>Audit trail for accountants</strong></td><td>Overwritten cells; fragile formula references</td><td>Generates <code>MatchLedger_Matched</code>, <code>MatchLedger_Unmatched</code>, and append-only <code>MatchLedger_Audit</code></td></tr>
+        <tr><td><strong>Data privacy</strong></td><td>100% inside Google Sheets™</td><td>100% inside Google Sheets™ (<code>spreadsheets.currentonly</code>, zero external servers)</td></tr>
+        <tr><td><strong>Cost</strong></td><td>€0 (plus staff hours)</td><td>€0 Free (up to 50 bank rows) &middot; €12/mo or €99/yr Pro (unlimited)</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Four real-world edge cases where VLOOKUP breaks</h2>
+    <ol>
+      <li><strong>The €49,00 duplicate collision:</strong> Five SaaS clients pay €49,00 on the 1st of the month. A standard <code>VLOOKUP</code> on Amount matches all five bank deposits to Client #1's invoice, leaving Clients #2–#5 falsely marked unpaid.</li>
+      <li><strong>Stripe &amp; PayPal net payouts:</strong> Your invoice is €1.000,00, but the bank receives €970,75 after processor fees. Exact lookup formulas return <code>#N/A</code> for every single card payment.</li>
+      <li><strong>Abbreviated bank descriptions:</strong> Your ledger says <em>Nordic Logistics GmbH</em> while the bank statement says <em>NORDIC LOG GMBH SEPA</em>. Without vendor aliases and fuzzy counterparty similarity, formulas miss the link.</li>
+      <li><strong>Mixed European &amp; US CSV exports:</strong> Combining a Portuguese or German bank export (<code>1.234,56 €</code>, <code>DD/MM/YYYY</code>) with a US SaaS payout CSV causes silent text-vs-number failures. See our <a href="google-sheets-bank-reconciliation-errors.html">Reconciliation Errors Troubleshooting Guide</a> for exact fixes.</li>
+    </ol>
+
+    <h2>Honest trade-offs: when MatchLedger is NOT the right fit</h2>
+    <p>We would rather you pick the right tool than force a mismatch:</p>
+    <ul>
+      <li><strong>You need live Open Banking feeds or full double-entry ERP posting:</strong> MatchLedger works on CSV/sheet data inside Google Sheets™. If you need automated daily bank feeds tied to multi-entity statutory accounting, use a dedicated accounting suite (Xero, QuickBooks, or local ERP).</li>
+      <li><strong>You reconcile fewer than 20 rows with exact references:</strong> Our <a href="google-sheets-bank-reconciliation-template.html">Google Sheets™ Bank Reconciliation Template</a> with basic balance checks will already cover your month-end close at €0.</li>
+      <li><strong>Your sheet exceeds 50 bank rows and you have zero software budget:</strong> MatchLedger's Free tier handles up to 50 bank rows per run; unlimited runs require MatchLedger Pro (€12/mo or €99/yr).</li>
+    </ul>
+
+    <h2>Frequently Asked Questions</h2>
+    <h3>When is manual VLOOKUP or XLOOKUP reconciliation still good enough?</h3>
+    <p>Manual formulas work well when you have under 25 bank rows per month, exact invoice references on every wire, no processor fee deductions, and no identical recurring amounts.</p>
+
+    <h3>Why does VLOOKUP fail on recurring monthly subscriptions of the same euro amount?</h3>
+    <p>Because <code>VLOOKUP</code> and <code>XLOOKUP</code> always stop at the first match. Two €49,00 bank deposits both point to the first €49,00 invoice instead of one-to-one consumption.</p>
+
+    <h3>How does MatchLedger handle date lags between invoice date and bank settlement?</h3>
+    <p>You configure a settlement date window in the sidebar, and MatchLedger combines it with reference matching, fee tolerance, fuzzy vendor names, and split-payment passes.</p>
+
+    <h3>What are the honest limitations of MatchLedger?</h3>
+    <p>It runs inside Google Sheets™ on imported tabs—it does not pull live bank feeds or replace a full multi-entity ERP. Free runs are capped at 50 bank rows; Pro (€12/mo or €99/yr) removes the row limit.</p>
+
+    <h3>Can I test MatchLedger on my own spreadsheet without paying?</h3>
+    <p>Yes. The Free plan is €0 with all 5 matching passes, duplicate detection, vendor aliases, and audit tabs included for up to 50 bank rows per run.</p>
+
+    <div class="card" style="margin-top:28px;">
+      <h3>Ready to test 5-pass matching inside Google Sheets™?</h3>
+      <p>Start with the €0 Free tier (up to 50 bank rows) or read the step-by-step setup guide.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="docs.html">Read Documentation</a>
+        <a class="btn btn-secondary" href="reconcile-bank-statements-google-sheets.html">Reconciliation Guide</a>
+        <a class="btn btn-secondary" href="google-sheets-bank-reconciliation-template.html">Get the Template</a>
+        <a class="btn btn-secondary" href="index.html">App Overview</a>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <div class="footer-wrap">
+      <div>© 2026 Pedro Carvalho · Support: <a href="mailto:dayinportugal@gmail.com" style="margin-left:0;">dayinportugal@gmail.com</a></div>
+      <div>
+        <a href="docs.html">Docs</a>
+        <a href="reconcile-bank-statements-google-sheets.html">Reconciliation Guide</a>
+        <a href="google-sheets-bank-reconciliation-errors.html">Fix Errors</a>
+        <a href="google-sheets-bank-reconciliation.html">Comparison</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="support.html">Support</a>
+        <a href="https://dayinportugal-coder.github.io/">All B2B Apps</a>
+      </div>
+    </div>
+    <p class="muted" style="font-size:12px">More B2B apps by Pedro Carvalho: <a href="https://dayinportugal-coder.github.io/">App Hub</a> · <a href="https://dayinportugal-coder.github.io/clearsubitems-docs/">ClearSubitems</a> · <a href="https://dayinportugal-coder.github.io/clearsignoff-docs/">ClearSignOff</a></p>
+    <p class="muted" style="font-size:12px">Google Sheets™ and Google Workspace™ are trademarks of Google LLC.</p>
+  </footer>
+</body>
+</html>

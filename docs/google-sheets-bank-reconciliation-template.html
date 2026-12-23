@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Google Sheets™ Bank Reconciliation Template</title>
+  <meta name="description" content="Clean Google Sheets™ bank reconciliation template with € examples, opening/closing balance checks, unmatched items tab, and month-end checklist." />
+  <link rel="canonical" href="https://dayinportugal-coder.github.io/matchledger-sheets/google-sheets-bank-reconciliation-template.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Pedro Carvalho" />
+  <meta name="theme-color" content="#188038" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="MatchLedger for Google Sheets™" />
+  <meta property="og:title" content="Google Sheets™ Bank Reconciliation Template" />
+  <meta property="og:description" content="Clean Google Sheets™ bank reconciliation template with € examples, opening/closing balance checks, unmatched items tab, and month-end checklist." />
+  <meta property="og:url" content="https://dayinportugal-coder.github.io/matchledger-sheets/google-sheets-bank-reconciliation-template.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:creator" content="@_peterk" />
+  <meta name="twitter:title" content="Google Sheets™ Bank Reconciliation Template" />
+  <meta name="twitter:description" content="Clean Google Sheets™ bank reconciliation template with € examples, opening/closing balance checks, unmatched items tab, and month-end checklist." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%23188038%27/%3E%3Ctext%20x%3D%2732%27%20y%3D%2742%27%20font-family%3D%27system-ui%2Csans-serif%27%20font-size%3D%2726%27%20font-weight%3D%27700%27%20fill%3D%27%23ffffff%27%20text-anchor%3D%27middle%27%3EML%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Google Sheets™ Bank Reconciliation Template (EUR Example & Month-End Checklist)","description":"Clean Google Sheets™ bank reconciliation template with € examples, opening/closing balance checks, unmatched items tab, and month-end checklist.","datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Person","name":"Pedro Carvalho"},"publisher":{"@type":"Organization","name":"Day in Portugal"},"mainEntityOfPage":"https://dayinportugal-coder.github.io/matchledger-sheets/google-sheets-bank-reconciliation-template.html"},{"@type":"HowTo","name":"Build and close a monthly bank reconciliation in Google Sheets™","description":"Structure four clean tabs for bank statements, invoices, balance checks, and unmatched exceptions, then run automated 5-pass matching.","step":[{"@type":"HowToStep","position":1,"name":"Create the four workbook tabs","text":"Set up Bank_Statement, Invoices_Ledger, Reconciliation_Summary, and Unmatched_Items tabs in one Google Spreadsheet."},{"@type":"HowToStep","position":2,"name":"Paste your bank CSV and invoice export","text":"Keep Date, Reference, Counterparty, and Amount (€) in consistent columns without merged header cells."},{"@type":"HowToStep","position":3,"name":"Verify opening and closing balance","text":"Confirm Opening Balance plus Net Bank Movement equals your bank statement Closing Balance before matching individual rows."},{"@type":"HowToStep","position":4,"name":"Match transactions and isolate exceptions","text":"Run MatchLedger inside the same spreadsheet to generate MatchLedger_Matched, MatchLedger_Unmatched, and MatchLedger_Audit tabs."},{"@type":"HowToStep","position":5,"name":"Resolve unmatched items and lock the month","text":"Clear timing differences, processor fees, and missing invoices until your Unreconciled Variance reaches €0,00."}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What tabs should a Google Sheets™ bank reconciliation template include?","acceptedAnswer":{"@type":"Answer","text":"A clean workbook needs four tabs: Bank_Statement (raw bank export), Invoices_Ledger (issued invoices or accounting ledger), Reconciliation_Summary (opening balance, net movement, closing balance, and variance), and Unmatched_Items (open exceptions for follow-up)."}},{"@type":"Question","name":"How do I handle Stripe or PayPal fee differences in my reconciliation sheet?","acceptedAnswer":{"@type":"Answer","text":"Log the gross invoice amount in Invoices_Ledger and the net deposit in Bank_Statement. With MatchLedger, set a percentage or flat fee tolerance (for example, 3% or €2,00) so net payouts match gross invoices automatically and log the exact fee variance."}},{"@type":"Question","name":"Does this template work with European comma decimals like 1.250,00 €?","acceptedAnswer":{"@type":"Answer","text":"Yes. Standard Google Sheets™ locale settings support European decimals, and MatchLedger parses European (1.250,00 € and DD/MM/YYYY) and US formats natively without manual formula cleanup."}},{"@type":"Question","name":"Does MatchLedger upload my bank statement to an external server?","acceptedAnswer":{"@type":"Answer","text":"No. MatchLedger runs locally inside Google Sheets™ using Google's minimal spreadsheets.currentonly scope, so your financial data never leaves your spreadsheet."}},{"@type":"Question","name":"How much does MatchLedger cost for monthly reconciliation?","acceptedAnswer":{"@type":"Answer","text":"MatchLedger is €0 (Free) for up to 50 bank rows per run with all 5 matching passes included, and €12/month or €99/year for MatchLedger Pro with unlimited rows."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pedro Carvalho Apps","item":"https://dayinportugal-coder.github.io/"},{"@type":"ListItem","position":2,"name":"MatchLedger","item":"https://dayinportugal-coder.github.io/matchledger-sheets/"},{"@type":"ListItem","position":3,"name":"Bank Reconciliation Template","item":"https://dayinportugal-coder.github.io/matchledger-sheets/google-sheets-bank-reconciliation-template.html"}]}]}</script>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">M</span>
+        <span>MatchLedger</span>
+      </a>
+      <nav>
+        <a href="index.html">Overview</a>
+        <a href="docs.html">Documentation</a>
+        <a href="reconcile-bank-statements-google-sheets.html" class="active">Guides</a>
+        <a href="google-sheets-bank-reconciliation.html">Comparison</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <p class="muted" style="font-size:13px;"><a href="https://dayinportugal-coder.github.io/">App Hub</a> / <a href="index.html">MatchLedger</a> / Bank Reconciliation Template</p>
+    <span class="badge">Template &amp; Month-End Close Guide</span>
+    <h1>Google Sheets™ Bank Reconciliation Template (EUR Example)</h1>
+    <p class="lead">A dependable Google Sheets™ bank reconciliation workbook separates raw imports from summary checks across four tabs: <code>Bank_Statement</code>, <code>Invoices_Ledger</code>, <code>Reconciliation_Summary</code>, and <code>Unmatched_Items</code>. Copy the exact column layout and balance formulas below—or load MatchLedger's 1-click sample data directly inside Sheets.</p>
+
+    <h2>1. Workbook tab architecture</h2>
+    <ul>
+      <li><strong><code>Bank_Statement</code>:</strong> Unedited CSV paste from your bank (never mix manual notes into the raw amount column).</li>
+      <li><strong><code>Invoices_Ledger</code>:</strong> Export of issued client invoices and supplier bills for the same period.</li>
+      <li><strong><code>Reconciliation_Summary</code>:</strong> Control sheet checking Opening Balance + Net Bank Movement = Closing Balance and tracking total matched vs unmatched euros.</li>
+      <li><strong><code>Unmatched_Items</code>:</strong> Action queue for missing invoices, bank fees, timing lags, and suspect duplicates.</li>
+    </ul>
+
+    <h2>2. Copy-paste column headers &amp; EUR sample rows</h2>
+    <h3>Tab 1: <code>Bank_Statement</code></h3>
+    <table>
+      <thead>
+        <tr><th>Bank_Date</th><th>Bank_Ref</th><th>Description / Counterparty</th><th>Amount (€)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>03/11/2026</td><td>SEPA-88412</td><td>NORDIC LOGISTICS GMBH INV-2026-104</td><td>1.250,00 €</td></tr>
+        <tr><td>05/11/2026</td><td>STRP-99201</td><td>STRIPE PAYMENTS EU PAYOUT</td><td>485,25 €</td></tr>
+        <tr><td>09/11/2026</td><td>SEPA-88509</td><td>IBERIA CLOUD SL PARTIAL 1/2</td><td>600,00 €</td></tr>
+        <tr><td>14/11/2026</td><td>CARD-4410</td><td>FIGMA INC DUBLIN</td><td>-45,00 €</td></tr>
+        <tr><td>18/11/2026</td><td>SEPA-88644</td><td>IBERIA CLOUD SL PARTIAL 2/2</td><td>600,00 €</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Tab 2: <code>Invoices_Ledger</code></h3>
+    <table>
+      <thead>
+        <tr><th>Invoice_Date</th><th>Invoice_No</th><th>Customer / Vendor</th><th>Gross_Amount (€)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>01/11/2026</td><td>INV-2026-104</td><td>Nordic Logistics GmbH</td><td>1.250,00 €</td></tr>
+        <tr><td>04/11/2026</td><td>INV-2026-105</td><td>Acme Retail (Stripe Checkout)</td><td>500,00 €</td></tr>
+        <tr><td>07/11/2026</td><td>INV-2026-106</td><td>Iberia Cloud S.L.</td><td>1.200,00 €</td></tr>
+        <tr><td>14/11/2026</td><td>BILL-2026-312</td><td>Figma</td><td>-45,00 €</td></tr>
+      </tbody>
+    </table>
+
+    <h2>3. Opening &amp; closing balance check (<code>Reconciliation_Summary</code>)</h2>
+    <p>Before hunting for missing invoices, verify that your bank import itself is complete. Paste this block into <code>Reconciliation_Summary</code>:</p>
+    <table>
+      <thead>
+        <tr><th>Line Item</th><th>Formula / Input</th><th>Example (€)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Opening Bank Balance (per prior month PDF)</td><td>Manual input from bank statement</td><td>14.200,00 €</td></tr>
+        <tr><td>Net Bank Movement (this period)</td><td><code>=SUM(Bank_Statement!D2:D500)</code></td><td>2.890,25 €</td></tr>
+        <tr><td>Calculated Closing Balance</td><td><code>=B2+B3</code></td><td>17.090,25 €</td></tr>
+        <tr><td>Actual Bank Statement Closing Balance</td><td>Manual input from bank statement PDF</td><td>17.090,25 €</td></tr>
+        <tr><td><strong>Import Variance (must be €0,00)</strong></td><td><code>=B4-B5</code></td><td><strong>0,00 €</strong></td></tr>
+      </tbody>
+    </table>
+
+    <h2>4. Month-end close checklist (6 steps)</h2>
+    <ol>
+      <li><strong>Lock import integrity:</strong> Confirm Import Variance is <code>0,00 €</code>. If it is not zero, a bank CSV row was skipped, duplicated, or formatted as text.</li>
+      <li><strong>Match exact references first:</strong> Clear straightforward SEPA transfers like <code>INV-2026-104</code> (€1.250,00).</li>
+      <li><strong>Reconcile payment-processor fees:</strong> Match net Stripe/PayPal deposits (<code>485,25 €</code>) against gross invoices (<code>500,00 €</code>) and book the <code>14,75 €</code> fee difference.</li>
+      <li><strong>Group split or batch payments:</strong> Link multiple partial transfers (two <code>600,00 €</code> wires from Iberia Cloud) to the single <code>1.200,00 €</code> invoice.</li>
+      <li><strong>Review duplicates &amp; timing lags:</strong> Flag any identical recurring charges on the same day and carry month-end in-transit deposits onto next month's sheet.</li>
+      <li><strong>Archive the audit trail:</strong> Freeze a read-only copy of matched pairs, fee variances, and timestamps for your accountant.</li>
+    </ol>
+
+    <h2>5. Skip manual formula debugging with MatchLedger</h2>
+    <p>Once your workbook exceeds 30–50 rows per month, maintaining <code>VLOOKUP</code> or <code>XLOOKUP</code> across comma decimals, Stripe fees, and split payouts takes hours. <a href="index.html">MatchLedger</a> runs inside your open Google Spreadsheet via Google's minimal <code>spreadsheets.currentonly</code> scope and automatically generates three audit-ready tabs: <code>MatchLedger_Matched</code>, <code>MatchLedger_Unmatched</code>, and append-only <code>MatchLedger_Audit</code>.</p>
+    <ul>
+      <li><strong>Free tier (€0):</strong> Up to 50 bank rows per run, all 5 matching passes, duplicate alerts, vendor aliases, and 1-click sample data.</li>
+      <li><strong>MatchLedger Pro (€12/mo or €99/yr):</strong> Unlimited rows per run plus priority email support.</li>
+    </ul>
+
+    <p>Want to see exactly where spreadsheet formulas fail? Read our <a href="matchledger-vs-manual-bank-reconciliation.html">MatchLedger vs Manual Reconciliation comparison</a> or troubleshoot formula issues in <a href="google-sheets-bank-reconciliation-errors.html">Fix Google Sheets™ Reconciliation Errors</a>.</p>
+
+    <h2>Frequently Asked Questions</h2>
+    <h3>What tabs should a Google Sheets™ bank reconciliation template include?</h3>
+    <p>Use four tabs: <code>Bank_Statement</code> for raw bank imports, <code>Invoices_Ledger</code> for invoices and bills, <code>Reconciliation_Summary</code> for opening/closing balance verification, and <code>Unmatched_Items</code> for open exceptions.</p>
+
+    <h3>How do I handle Stripe or PayPal fee differences in my reconciliation sheet?</h3>
+    <p>Keep the gross invoice amount in <code>Invoices_Ledger</code> and the net bank payout in <code>Bank_Statement</code>. In MatchLedger, configure a percentage or flat fee tolerance so the pair matches automatically and records the exact fee variance.</p>
+
+    <h3>Does this template work with European comma decimals like 1.250,00 €?</h3>
+    <p>Yes. MatchLedger natively parses European formats (<code>1.250,00 €</code>, <code>DD/MM/YYYY</code>) and US formats without manual text-to-columns cleanup.</p>
+
+    <h3>Does MatchLedger upload my bank statement to an external server?</h3>
+    <p>No. MatchLedger runs 100% locally inside Google Sheets™ via Google Apps Script with no external network requests.</p>
+
+    <h3>How much does MatchLedger cost for monthly reconciliation?</h3>
+    <p>MatchLedger is <strong>€0</strong> for up to 50 bank rows per run, and <strong>€12/month</strong> or <strong>€99/year</strong> for unlimited rows on MatchLedger Pro.</p>
+
+    <div class="card" style="margin-top:28px;">
+      <h3>Try the template with 1-click sample data</h3>
+      <p>Follow the setup guide in our documentation or inspect the live screenshots on the overview page.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="docs.html">Read Documentation</a>
+        <a class="btn btn-secondary" href="reconcile-bank-statements-google-sheets.html">Step-by-Step Guide</a>
+        <a class="btn btn-secondary" href="index.html#product-preview">See Screenshots</a>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <div class="footer-wrap">
+      <div>© 2026 Pedro Carvalho · Support: <a href="mailto:dayinportugal@gmail.com" style="margin-left:0;">dayinportugal@gmail.com</a></div>
+      <div>
+        <a href="docs.html">Docs</a>
+        <a href="reconcile-bank-statements-google-sheets.html">Reconciliation Guide</a>
+        <a href="google-sheets-bank-reconciliation-errors.html">Fix Errors</a>
+        <a href="google-sheets-bank-reconciliation.html">Comparison</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="support.html">Support</a>
+        <a href="https://dayinportugal-coder.github.io/">All B2B Apps</a>
+      </div>
+    </div>
+    <p class="muted" style="font-size:12px">More B2B apps by Pedro Carvalho: <a href="https://dayinportugal-coder.github.io/">App Hub</a> · <a href="https://dayinportugal-coder.github.io/clearsubitems-docs/">ClearSubitems</a> · <a href="https://dayinportugal-coder.github.io/clearsignoff-docs/">ClearSignOff</a></p>
+    <p class="muted" style="font-size:12px">Google Sheets™ and Google Workspace™ are trademarks of Google LLC.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,32 @@
+# MatchLedger for Google Sheets
+
+> 5-pass bank statement and invoice reconciliation add-on running natively inside Google Sheets with exact reference matching, fee tolerance, duplicate detection, and audit-ready output tabs.
+
+## Overview
+- **Publisher:** Pedro Carvalho (Day in Portugal)
+- **Platform:** Google Sheets
+- **Website:** https://dayinportugal-coder.github.io/matchledger-sheets/
+- **Product Suite Hub:** https://dayinportugal-coder.github.io/
+- **Support & Contact:** dayinportugal@gmail.com
+- **Last Updated:** 2026-12-23
+
+## Key Capabilities
+- 5-pass reconciliation engine: exact reference, date+amount, configurable fee tolerance (% or fixed), many-to-one grouping, and fuzzy vendor/description matching.
+- Flags duplicates, ambiguous matches, and unmatched exceptions clearly in a dedicated audit tab.
+- Runs 100% inside Google Sheets via Google Apps Script — no external server receives your financial data.
+- Minimal OAuth permissions (no external_request scope) for maximum spreadsheet privacy.
+
+## Pages & Documentation
+- [Documentation — MatchLedger for Google Sheets™](https://dayinportugal-coder.github.io/matchledger-sheets/docs.html): 5-pass bank statement and invoice reconciliation add-on running natively inside Google Sheets with exact reference matching, fee tolerance, duplicate detection, and audit-ready output tabs.
+- [Fix Google Sheets™ Bank Reconciliation & VLOOKUP Errors](https://dayinportugal-coder.github.io/matchledger-sheets/google-sheets-bank-reconciliation-errors.html): Troubleshoot date, decimal, fee tolerance, and duplicate mismatch errors in Google Sheets™ bank reconciliation vs VLOOKUP and XLOOKUP.
+- [Google Sheets™ Bank Reconciliation Add-on — Reconcile Bank Statements & Invoices | MatchLedger](https://dayinportugal-coder.github.io/matchledger-sheets/google-sheets-bank-reconciliation.html): Reconcile bank statements against invoices directly inside Google Sheets™. Handles EU & US currency formats, Stripe/PayPal fee tolerance, fuzzy vendor names, partial payments, and duplicate alerts — without data leaving your spreadsheet.
+- [MatchLedger — Bank Reconciliation for Google Sheets™](https://dayinportugal-coder.github.io/matchledger-sheets/): Reconcile bank statements and invoices inside Google Sheets™. Handles EU/US formats, payment fees, fuzzy vendor names, split payouts, and duplicates.
+- [Privacy Policy — MatchLedger for Google Sheets™](https://dayinportugal-coder.github.io/matchledger-sheets/privacy.html): 5-pass bank statement and invoice reconciliation add-on running natively inside Google Sheets with exact reference matching, fee tolerance, duplicate detection, and audit-ready output tabs.
+- [Reconcile Bank Statements in Google Sheets™ Automatically](https://dayinportugal-coder.github.io/matchledger-sheets/reconcile-bank-statements-google-sheets.html): Reconcile bank statements against invoices in Google Sheets™ automatically — handling EU/US formats, payment fees, split payouts, and duplicates.
+- [Support — MatchLedger for Google Sheets™](https://dayinportugal-coder.github.io/matchledger-sheets/support.html): 5-pass bank statement and invoice reconciliation add-on running natively inside Google Sheets with exact reference matching, fee tolerance, duplicate detection, and audit-ready output tabs.
+- [Terms of Service — MatchLedger for Google Sheets™](https://dayinportugal-coder.github.io/matchledger-sheets/terms.html): 5-pass bank statement and invoice reconciliation add-on running natively inside Google Sheets with exact reference matching, fee tolerance, duplicate detection, and audit-ready output tabs.
+
+## Frequently Asked Questions
+- **Does MatchLedger upload my bank statements to an external server?** No. MatchLedger runs directly inside Google Sheets via Google Apps Script with no external network requests — your financial data stays in your Google Drive.
+- **Can MatchLedger handle Stripe, PayPal, or bank fee differences?** Yes. Configurable percentage or fixed fee tolerance rules automatically match net bank deposits against gross invoice amounts.
+- **What happens with duplicate or ambiguous transactions?** MatchLedger isolates duplicates and ambiguous candidates for human review rather than silently forcing a wrong match.

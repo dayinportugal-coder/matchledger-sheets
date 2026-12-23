@@ -12,6 +12,21 @@
   <meta property="og:url" content="https://dayinportugal-coder.github.io/matchledger-sheets/google-sheets-bank-reconciliation-errors.html" />
   <link rel="stylesheet" href="styles.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Fixing Bank Reconciliation Errors in Google Sheets™ vs VLOOKUP","description":"How to troubleshoot and fix date lag, EU/US decimal, fee difference, and duplicate mismatch errors when reconciling bank statements in Google Sheets™.","datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Person","name":"Pedro Carvalho"},"publisher":{"@type":"Organization","name":"Day in Portugal"},"mainEntityOfPage":"https://dayinportugal-coder.github.io/matchledger-sheets/google-sheets-bank-reconciliation-errors.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does VLOOKUP or XLOOKUP fail on bank statement CSV imports in Google Sheets™?","acceptedAnswer":{"@type":"Answer","text":"VLOOKUP and XLOOKUP require exact equality. Bank CSVs routinely mix European comma decimals (1.234,56 €) with US dot decimals, include trailing spaces or currency symbols, arrive 2–5 days after the invoice date, or settle slightly lower after processor fees."}},{"@type":"Question","name":"How do I stop VLOOKUP from matching the same €500 invoice twice?","acceptedAnswer":{"@type":"Answer","text":"Standard VLOOKUP always returns the first matching row, which silently double-matches recurring monthly retainers of the same amount. A stateful reconciliation engine removes matched invoices from the pool and flags suspect duplicates within ±1 day."}},{"@type":"Question","name":"How do I fix DD/MM/YYYY vs MM/DD/YYYY date mismatches in Google Sheets™?","acceptedAnswer":{"@type":"Answer","text":"Mismatching spreadsheet locale settings turns dates like 04/05/2026 into text strings or flips day and month. MatchLedger parses DD/MM/YYYY, MM/DD/YYYY, and ISO dates natively inside its matching engine without forcing locale rewrites."}},{"@type":"Question","name":"Can Google Sheets™ flag duplicate bank rows or duplicate invoices automatically?","acceptedAnswer":{"@type":"Answer","text":"Yes. MatchLedger's Pass 5 checks both sheets for pairs with the same amount, within ±1 day, and at least 70% description similarity, listing them in MatchLedger_Unmatched for review."}}]}]}</script>
+
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Pedro Carvalho" />
+  <meta name="theme-color" content="#188038" />
+  <meta property="og:site_name" content="MatchLedger for Google Sheets" />
+  <meta property="og:image" content="https://dayinportugal-coder.github.io/matchledger-sheets/assets/screenshot-1-reconcile.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:creator" content="@_peterk" />
+  <meta name="twitter:title" content="Fix Google Sheets™ Bank Reconciliation &amp; VLOOKUP Errors" />
+  <meta name="twitter:description" content="Troubleshoot date, decimal, fee tolerance, and duplicate mismatch errors in Google Sheets™ bank reconciliation vs VLOOKUP and XLOOKUP." />
+  <meta name="twitter:image" content="https://dayinportugal-coder.github.io/matchledger-sheets/assets/screenshot-1-reconcile.png" />
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Pedro Carvalho Apps", "item": "https://dayinportugal-coder.github.io/"}, {"@type": "ListItem", "position": 2, "name": "MatchLedger", "item": "https://dayinportugal-coder.github.io/matchledger-sheets/"}, {"@type": "ListItem", "position": 3, "name": "Fix Google Sheets™ Bank Reconciliation & VLOOKUP Errors", "item": "https://dayinportugal-coder.github.io/matchledger-sheets/google-sheets-bank-reconciliation-errors.html"}]}
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%23188038%27/%3E%3Ctext%20x%3D%2732%27%20y%3D%2742%27%20font-family%3D%27system-ui%2Csans-serif%27%20font-size%3D%2726%27%20font-weight%3D%27700%27%20fill%3D%27%23ffffff%27%20text-anchor%3D%27middle%27%3EML%3C/text%3E%3C/svg%3E" />
 </head>
 <body>
   <header>

@@ -160,13 +160,8 @@ function runReconciliation(config) {
     }
   });
 
+  // Minimal spreadsheets.currentonly scope does not request userinfo.email
   var userLabel = "Sheets User";
-  try {
-    var activeEmail = Session.getActiveUser().getEmail();
-    if (activeEmail) userLabel = activeEmail;
-  } catch (err) {
-    // spreadsheets.currentonly does not expose user email; keep generic label
-  }
 
   var tables = buildOutputTables(result, {
     timestampUtc: new Date().toISOString(),

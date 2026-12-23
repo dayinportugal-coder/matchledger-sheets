@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Fix Google Sheets Bank Reconciliation &amp; VLOOKUP Errors</title>
-  <meta name="description" content="Troubleshoot date, decimal, fee tolerance, and duplicate mismatch errors in Google Sheets bank reconciliation vs VLOOKUP and XLOOKUP." />
+  <title>Fix Google Sheets™ Bank Reconciliation &amp; VLOOKUP Errors</title>
+  <meta name="description" content="Troubleshoot date, decimal, fee tolerance, and duplicate mismatch errors in Google Sheets™ bank reconciliation vs VLOOKUP and XLOOKUP." />
   <link rel="canonical" href="https://dayinportugal-coder.github.io/matchledger-sheets/google-sheets-bank-reconciliation-errors.html" />
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="Fix Google Sheets Bank Reconciliation &amp; VLOOKUP Errors" />
+  <meta property="og:title" content="Fix Google Sheets™ Bank Reconciliation &amp; VLOOKUP Errors" />
   <meta property="og:description" content="Why VLOOKUP and XLOOKUP break on European decimals, date lags, processor fees, and recurring amounts — and how to fix every mismatch cleanly." />
   <meta property="og:url" content="https://dayinportugal-coder.github.io/matchledger-sheets/google-sheets-bank-reconciliation-errors.html" />
   <link rel="stylesheet" href="styles.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Fixing Bank Reconciliation Errors in Google Sheets vs VLOOKUP","description":"How to troubleshoot and fix date lag, EU/US decimal, fee difference, and duplicate mismatch errors when reconciling bank statements in Google Sheets.","datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Person","name":"Pedro Carvalho"},"publisher":{"@type":"Organization","name":"Day in Portugal"},"mainEntityOfPage":"https://dayinportugal-coder.github.io/matchledger-sheets/google-sheets-bank-reconciliation-errors.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does VLOOKUP or XLOOKUP fail on bank statement CSV imports in Google Sheets?","acceptedAnswer":{"@type":"Answer","text":"VLOOKUP and XLOOKUP require exact equality. Bank CSVs routinely mix European comma decimals (1.234,56 €) with US dot decimals, include trailing spaces or currency symbols, arrive 2–5 days after the invoice date, or settle slightly lower after processor fees."}},{"@type":"Question","name":"How do I stop VLOOKUP from matching the same €500 invoice twice?","acceptedAnswer":{"@type":"Answer","text":"Standard VLOOKUP always returns the first matching row, which silently double-matches recurring monthly retainers of the same amount. A stateful reconciliation engine removes matched invoices from the pool and flags suspect duplicates within ±1 day."}},{"@type":"Question","name":"How do I fix DD/MM/YYYY vs MM/DD/YYYY date mismatches in Google Sheets?","acceptedAnswer":{"@type":"Answer","text":"Mismatching spreadsheet locale settings turns dates like 04/05/2026 into text strings or flips day and month. MatchLedger parses DD/MM/YYYY, MM/DD/YYYY, and ISO dates natively inside its matching engine without forcing locale rewrites."}},{"@type":"Question","name":"Can Google Sheets flag duplicate bank rows or duplicate invoices automatically?","acceptedAnswer":{"@type":"Answer","text":"Yes. MatchLedger's Pass 5 checks both sheets for pairs with the same amount, within ±1 day, and at least 70% description similarity, listing them in MatchLedger_Unmatched for review."}}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Fixing Bank Reconciliation Errors in Google Sheets™ vs VLOOKUP","description":"How to troubleshoot and fix date lag, EU/US decimal, fee difference, and duplicate mismatch errors when reconciling bank statements in Google Sheets™.","datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Person","name":"Pedro Carvalho"},"publisher":{"@type":"Organization","name":"Day in Portugal"},"mainEntityOfPage":"https://dayinportugal-coder.github.io/matchledger-sheets/google-sheets-bank-reconciliation-errors.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does VLOOKUP or XLOOKUP fail on bank statement CSV imports in Google Sheets™?","acceptedAnswer":{"@type":"Answer","text":"VLOOKUP and XLOOKUP require exact equality. Bank CSVs routinely mix European comma decimals (1.234,56 €) with US dot decimals, include trailing spaces or currency symbols, arrive 2–5 days after the invoice date, or settle slightly lower after processor fees."}},{"@type":"Question","name":"How do I stop VLOOKUP from matching the same €500 invoice twice?","acceptedAnswer":{"@type":"Answer","text":"Standard VLOOKUP always returns the first matching row, which silently double-matches recurring monthly retainers of the same amount. A stateful reconciliation engine removes matched invoices from the pool and flags suspect duplicates within ±1 day."}},{"@type":"Question","name":"How do I fix DD/MM/YYYY vs MM/DD/YYYY date mismatches in Google Sheets™?","acceptedAnswer":{"@type":"Answer","text":"Mismatching spreadsheet locale settings turns dates like 04/05/2026 into text strings or flips day and month. MatchLedger parses DD/MM/YYYY, MM/DD/YYYY, and ISO dates natively inside its matching engine without forcing locale rewrites."}},{"@type":"Question","name":"Can Google Sheets™ flag duplicate bank rows or duplicate invoices automatically?","acceptedAnswer":{"@type":"Answer","text":"Yes. MatchLedger's Pass 5 checks both sheets for pairs with the same amount, within ±1 day, and at least 70% description similarity, listing them in MatchLedger_Unmatched for review."}}]}]}</script>
 </head>
 <body>
   <header>
@@ -33,10 +33,10 @@
   <main>
     <p class="muted" style="font-size:13px; margin-bottom:14px;"><a href="https://dayinportugal-coder.github.io/">B2B App Hub</a> / <a href="index.html">MatchLedger</a> / Fix Bank Reconciliation Errors</p>
     <span class="badge">Troubleshooting &amp; Comparison</span>
-    <h1>Fixing Bank Reconciliation Errors in Google Sheets (vs. VLOOKUP &amp; XLOOKUP)</h1>
+    <h1>Fixing Bank Reconciliation Errors in Google Sheets™ (vs. VLOOKUP &amp; XLOOKUP)</h1>
     <p class="lead">If your reconciliation sheet is full of <code>#N/A</code> errors or suspicious double matches, the problem is rarely your accounting — it is that <code>VLOOKUP</code> and <code>XLOOKUP</code> were never built for messy bank CSVs, European number formats, or payment fees.</p>
 
-    <h2>The 5 most common Google Sheets reconciliation errors (and fixes)</h2>
+    <h2>The 5 most common Google Sheets™ reconciliation errors (and fixes)</h2>
     <table>
       <thead>
         <tr><th>Error Pattern</th><th>Why VLOOKUP / XLOOKUP Breaks</th><th>Clean Fix</th></tr>
@@ -99,7 +99,7 @@
       <li><strong>Inspect nearest candidate hints:</strong> Open <code>MatchLedger_Unmatched</code> after a run — unmatched invoices include nearest candidate hints so you can spot typos or wider date lags in seconds.</li>
     </ol>
 
-    <p>Looking for the full end-to-end setup walkthrough? Read <a href="reconcile-bank-statements-google-sheets.html">how to reconcile bank statements in Google Sheets automatically</a>.</p>
+    <p>Looking for the full end-to-end setup walkthrough? Read <a href="reconcile-bank-statements-google-sheets.html">how to reconcile bank statements in Google Sheets™ automatically</a>.</p>
 
     <h2>Frequently Asked Questions</h2>
     <h3>Why does VLOOKUP return #N/A even when the amount is visibly the same?</h3>

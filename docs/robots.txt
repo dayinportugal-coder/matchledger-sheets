@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dayinportugal-coder.github.io/matchledger-sheets/sitemap.xml
-# AI & LLM discovery: https://dayinportugal-coder.github.io/matchledger-sheets/llms.txt
+Sitemap: https://matchledger.dayinportugal.com/sitemap.xml
+# AI & LLM discovery: https://matchledger.dayinportugal.com/llms.txt

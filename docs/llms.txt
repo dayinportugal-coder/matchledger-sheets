@@ -5,7 +5,7 @@
 ## Overview
 - **Publisher:** Pedro Carvalho (Day in Portugal)
 - **Platform:** Google Sheets
-- **Website:** https://dayinportugal-coder.github.io/matchledger-sheets/
+- **Website:** https://matchledger.dayinportugal.com/
 - **Product Suite Hub:** https://dayinportugal-coder.github.io/
 - **Support & Contact:** dayinportugal@gmail.com
 - **Last Updated:** 2026-12-23
@@ -17,16 +17,16 @@
 - Minimal OAuth permissions (no external_request scope) for maximum spreadsheet privacy.
 
 ## Pages & Documentation
-- [Documentation — MatchLedger for Google Sheets™](https://dayinportugal-coder.github.io/matchledger-sheets/docs.html): 5-pass bank statement and invoice reconciliation add-on running natively inside Google Sheets with exact reference matching, fee tolerance, duplicate detection, and audit-ready output tabs.
-- [Fix Google Sheets™ Bank Reconciliation & VLOOKUP Errors](https://dayinportugal-coder.github.io/matchledger-sheets/google-sheets-bank-reconciliation-errors.html): Troubleshoot date, decimal, fee tolerance, and duplicate mismatch errors in Google Sheets™ bank reconciliation vs VLOOKUP and XLOOKUP.
-- [Google Sheets™ Bank Reconciliation Add-on — Reconcile Bank Statements & Invoices | MatchLedger](https://dayinportugal-coder.github.io/matchledger-sheets/google-sheets-bank-reconciliation.html): Reconcile bank statements against invoices directly inside Google Sheets™. Handles EU & US currency formats, Stripe/PayPal fee tolerance, fuzzy vendor names, partial payments, and duplicate alerts — without data leaving your spreadsheet.
-- [MatchLedger — Bank Reconciliation for Google Sheets™](https://dayinportugal-coder.github.io/matchledger-sheets/): Reconcile bank statements and invoices inside Google Sheets™. Handles EU/US formats, payment fees, fuzzy vendor names, split payouts, and duplicates.
-- [Privacy Policy — MatchLedger for Google Sheets™](https://dayinportugal-coder.github.io/matchledger-sheets/privacy.html): 5-pass bank statement and invoice reconciliation add-on running natively inside Google Sheets with exact reference matching, fee tolerance, duplicate detection, and audit-ready output tabs.
-- [Reconcile Bank Statements in Google Sheets™ Automatically](https://dayinportugal-coder.github.io/matchledger-sheets/reconcile-bank-statements-google-sheets.html): Reconcile bank statements against invoices in Google Sheets™ automatically — handling EU/US formats, payment fees, split payouts, and duplicates.
-- [Support — MatchLedger for Google Sheets™](https://dayinportugal-coder.github.io/matchledger-sheets/support.html): 5-pass bank statement and invoice reconciliation add-on running natively inside Google Sheets with exact reference matching, fee tolerance, duplicate detection, and audit-ready output tabs.
-- [Terms of Service — MatchLedger for Google Sheets™](https://dayinportugal-coder.github.io/matchledger-sheets/terms.html): 5-pass bank statement and invoice reconciliation add-on running natively inside Google Sheets with exact reference matching, fee tolerance, duplicate detection, and audit-ready output tabs.
-- [Google Sheets™ Bank Reconciliation Template](https://dayinportugal-coder.github.io/matchledger-sheets/google-sheets-bank-reconciliation-template.html): Clean Google Sheets™ bank reconciliation template with € examples, opening/closing balance checks, unmatched items tab, and month-end checklist.
-- [MatchLedger vs Manual Google Sheets™ Reconciliation](https://dayinportugal-coder.github.io/matchledger-sheets/matchledger-vs-manual-bank-reconciliation.html): Honest comparison of manual VLOOKUP/XLOOKUP bank reconciliation in Google Sheets™ vs MatchLedger's 5-pass tolerance matching and audit trail.
+- [Documentation — MatchLedger for Google Sheets™](https://matchledger.dayinportugal.com/docs.html): 5-pass bank statement and invoice reconciliation add-on running natively inside Google Sheets with exact reference matching, fee tolerance, duplicate detection, and audit-ready output tabs.
+- [Fix Google Sheets™ Bank Reconciliation & VLOOKUP Errors](https://matchledger.dayinportugal.com/google-sheets-bank-reconciliation-errors.html): Troubleshoot date, decimal, fee tolerance, and duplicate mismatch errors in Google Sheets™ bank reconciliation vs VLOOKUP and XLOOKUP.
+- [Google Sheets™ Bank Reconciliation Add-on — Reconcile Bank Statements & Invoices | MatchLedger](https://matchledger.dayinportugal.com/google-sheets-bank-reconciliation.html): Reconcile bank statements against invoices directly inside Google Sheets™. Handles EU & US currency formats, Stripe/PayPal fee tolerance, fuzzy vendor names, partial payments, and duplicate alerts — without data leaving your spreadsheet.
+- [MatchLedger — Bank Reconciliation for Google Sheets™](https://matchledger.dayinportugal.com/): Reconcile bank statements and invoices inside Google Sheets™. Handles EU/US formats, payment fees, fuzzy vendor names, split payouts, and duplicates.
+- [Privacy Policy — MatchLedger for Google Sheets™](https://matchledger.dayinportugal.com/privacy.html): 5-pass bank statement and invoice reconciliation add-on running natively inside Google Sheets with exact reference matching, fee tolerance, duplicate detection, and audit-ready output tabs.
+- [Reconcile Bank Statements in Google Sheets™ Automatically](https://matchledger.dayinportugal.com/reconcile-bank-statements-google-sheets.html): Reconcile bank statements against invoices in Google Sheets™ automatically — handling EU/US formats, payment fees, split payouts, and duplicates.
+- [Support — MatchLedger for Google Sheets™](https://matchledger.dayinportugal.com/support.html): 5-pass bank statement and invoice reconciliation add-on running natively inside Google Sheets with exact reference matching, fee tolerance, duplicate detection, and audit-ready output tabs.
+- [Terms of Service — MatchLedger for Google Sheets™](https://matchledger.dayinportugal.com/terms.html): 5-pass bank statement and invoice reconciliation add-on running natively inside Google Sheets with exact reference matching, fee tolerance, duplicate detection, and audit-ready output tabs.
+- [Google Sheets™ Bank Reconciliation Template](https://matchledger.dayinportugal.com/google-sheets-bank-reconciliation-template.html): Clean Google Sheets™ bank reconciliation template with € examples, opening/closing balance checks, unmatched items tab, and month-end checklist.
+- [MatchLedger vs Manual Google Sheets™ Reconciliation](https://matchledger.dayinportugal.com/matchledger-vs-manual-bank-reconciliation.html): Honest comparison of manual VLOOKUP/XLOOKUP bank reconciliation in Google Sheets™ vs MatchLedger's 5-pass tolerance matching and audit trail.
 
 ## Frequently Asked Questions
 - **Does MatchLedger upload my bank statements to an external server?** No. MatchLedger runs directly inside Google Sheets via Google Apps Script with no external network requests — your financial data stays in your Google Drive.
